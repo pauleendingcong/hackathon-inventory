@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { SearchIcon } from 'lucide-react';
+import { SearchIcon } from "lucide-react";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from '@/components/ui/input-group';
-import { cn } from '@/lib/utils';
+} from "@/components/ui/input-group";
+import { cn } from "@/src/lib/utils";
 
 interface SearchInputProps {
   value?: string;
@@ -19,20 +19,20 @@ interface SearchInputProps {
 export function SearchInput({
   value,
   onChange,
-  placeholder = 'Search...',
+  placeholder = "Search...",
   className,
   inputClassName,
 }: Readonly<SearchInputProps>) {
   return (
     <InputGroup className={cn(className)}>
-      <InputGroupAddon align='inline-start'>
-        <SearchIcon className='size-4' />
+      <InputGroupAddon align="inline-start">
+        <SearchIcon className="size-4" />
       </InputGroupAddon>
       <InputGroupInput
         placeholder={placeholder}
         value={value}
         onChange={onChange}
-        className={cn('placeholder:text-sm', inputClassName)}
+        className={cn("placeholder:text-sm", inputClassName)}
       />
     </InputGroup>
   );

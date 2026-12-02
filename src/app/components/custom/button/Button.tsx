@@ -1,9 +1,9 @@
-import { Slot } from '@radix-ui/react-slot';
+import { Slot } from "@radix-ui/react-slot";
 
-import { cn } from '@/lib/utils';
-import type { ButtonProps } from '@/types/ui/button-props';
+import { cn } from "@/src/lib/utils";
+import { ButtonProps } from "@/src/app/types/ui/button-props";
 
-import { buttonVariants } from './buttonVariants';
+import { buttonVariants } from "./buttonVariants";
 
 /**
  * The shared button.
@@ -22,11 +22,11 @@ export const Button = ({
   children,
   ...props
 }: Readonly<ButtonProps>) => {
-  const Comp = asChild ? Slot : 'button';
+  const Comp = asChild ? Slot : "button";
 
   return (
     <Comp
-      data-slot='button'
+      data-slot="button"
       className={cn(buttonVariants({ preset, className }))}
       {...props}
     >

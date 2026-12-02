@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { Checkbox } from '@/components/custom/Checkbox';
-import { Field, FieldLabel } from '@/components/custom/Field';
-import { cn } from '@/lib/utils';
-import { FormBase } from './FormBase';
-import { type FormControlFunction } from './types';
-import { toStringArray } from './formValueHelpers';
+import { Checkbox } from "@/components/custom/Checkbox";
+import { Field, FieldLabel } from "@/components/custom/Field";
+import { cn } from "@/src/lib/utils";
+import { FormBase } from "./FormBase";
+import { type FormControlFunction } from "./types";
+import { toStringArray } from "./formValueHelpers";
 
 export const FormCheckboxColumn: FormControlFunction = ({
   className,
   ...props
 }) => {
-  const LABEL_GAP_CLASS = 'gap-4.5';
+  const LABEL_GAP_CLASS = "gap-4.5";
   return (
     <FormBase {...props} className={cn(LABEL_GAP_CLASS, className)}>
       {(field) => {
@@ -41,7 +41,7 @@ export const FormCheckboxColumn: FormControlFunction = ({
 
         return (
           <div
-            className='grid grid-cols-2 gap-2'
+            className="grid grid-cols-2 gap-2"
             style={{ gridTemplateRows: `repeat(${rowCount}, minmax(0, 1fr))` }}
           >
             {field.options?.map((option) => {
@@ -50,8 +50,8 @@ export const FormCheckboxColumn: FormControlFunction = ({
               return (
                 <Field
                   key={option.key}
-                  orientation='horizontal'
-                  className='gap-2'
+                  orientation="horizontal"
+                  className="gap-2"
                 >
                   <Checkbox
                     id={optionId}
@@ -60,11 +60,11 @@ export const FormCheckboxColumn: FormControlFunction = ({
                       toggle(option.key, checked === true)
                     }
                     disabled={field.disabled}
-                    className='data-[state=checked]:border-primary-1 data-[state=checked]:bg-primary-1 rounded border-2 2xl:size-5'
+                    className="data-[state=checked]:border-primary-1 data-[state=checked]:bg-primary-1 rounded border-2 2xl:size-5"
                   />
                   <FieldLabel
                     htmlFor={optionId}
-                    className='text-body-medium-regular cursor-pointer'
+                    className="text-body-medium-regular cursor-pointer"
                   >
                     {option.label}
                   </FieldLabel>

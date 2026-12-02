@@ -1,11 +1,11 @@
-import { Slot } from '@radix-ui/react-slot';
+import { Slot } from "@radix-ui/react-slot";
 
-import { cn } from '@/lib/utils';
-import type { BadgeProps } from '@/types/ui/badge-props';
+import { cn } from "@/src/lib/utils";
+import type { BadgeProps } from "@/types/ui/badge-props";
 
-import { badgeVariants } from './badgeVariants';
+import { badgeVariants } from "./badgeVariants";
 
-const TINT_FILL = '10%';
+const TINT_FILL = "10%";
 
 export const Badge = ({
   className,
@@ -17,12 +17,12 @@ export const Badge = ({
   children,
   ...props
 }: Readonly<BadgeProps>) => {
-  const Comp = asChild ? Slot : 'span';
+  const Comp = asChild ? Slot : "span";
 
   // Arbitrary colours (a shift category's hex, a theme var) can't be Tailwind
   // classes, so the tint goes inline. A caller-supplied `style` still wins.
   const tintStyle =
-    variant === 'tint' && color
+    variant === "tint" && color
       ? {
           color,
           backgroundColor: `color-mix(in srgb, ${color} ${TINT_FILL}, transparent)`,
@@ -35,14 +35,14 @@ export const Badge = ({
 
   return (
     <Comp
-      data-slot='badge'
+      data-slot="badge"
       className={cn(badgeVariants({ variant }), className)}
       style={tintStyle ? { ...tintStyle, ...style } : style}
       {...props}
     >
       {showIcon ? (
         <>
-          <Icon aria-hidden='true' />
+          <Icon aria-hidden="true" />
           {children}
         </>
       ) : (

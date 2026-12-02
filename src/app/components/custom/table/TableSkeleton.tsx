@@ -1,4 +1,4 @@
-import { Skeleton } from '@/components/ui/skeleton';
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -6,7 +6,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
+} from "@/src/app/components/ui/table";
 
 interface TableSkeletonProps {
   columnCount: number;
@@ -26,17 +26,17 @@ export function TableSkeleton({
 }: Readonly<TableSkeletonProps>) {
   // Stable key arrays — these never reorder so positional strings are safe and
   // satisfy react/no-array-index-key (no array index used directly in JSX key prop).
-  const headerKeys = makeIds(columnCount, 'th');
-  const rowKeys = makeIds(rowCount, 'tr');
-  const cellKeys = makeIds(columnCount, 'td');
+  const headerKeys = makeIds(columnCount, "th");
+  const rowKeys = makeIds(rowCount, "tr");
+  const cellKeys = makeIds(columnCount, "td");
 
   return (
-    <Table className={className ?? 'mt-2'}>
+    <Table className={className ?? "mt-2"}>
       <TableHeader>
         <TableRow>
           {headerKeys.map((key) => (
             <TableHead key={key}>
-              <Skeleton className='h-4 w-20' />
+              <Skeleton className="h-4 w-20" />
             </TableHead>
           ))}
         </TableRow>
@@ -46,7 +46,7 @@ export function TableSkeleton({
           <TableRow key={rowKey}>
             {cellKeys.map((cellKey) => (
               <TableCell key={`${rowKey}-${cellKey}`}>
-                <Skeleton className='h-4 w-full' />
+                <Skeleton className="h-4 w-full" />
               </TableCell>
             ))}
           </TableRow>

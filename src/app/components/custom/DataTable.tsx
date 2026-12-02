@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import {
   SortableContext,
   useSortable,
   verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import {
   type ColumnDef,
   flexRender,
@@ -19,8 +19,8 @@ import {
   getFilteredRowModel,
   getPaginationRowModel,
   type Row,
-} from '@tanstack/react-table';
-import { Checkbox } from '@/components/ui/checkbox';
+} from "@tanstack/react-table";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Table,
   TableBody,
@@ -28,10 +28,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
-import { cn } from '@/lib/utils';
-import { EmptyData } from './EmptyData';
-import TablePagination from '@/components/custom/table/TablePagination';
+} from "@/src/app/components/ui/table";
+import { cn } from "@/src/lib/utils";
+import { EmptyData } from "./EmptyData";
+import TablePagination from "@/components/custom/table/TablePagination";
 
 // Types
 export interface DataTableRow {
@@ -41,7 +41,7 @@ export interface DataTableRow {
 // A border on <tr> doesn't reliably paint under the table layout algorithm —
 // box-shadow does. Matches the row-divider color/technique already
 // established in the Categories tab (ShiftCategoryTabs/CollapsibleRow).
-const ROW_BOTTOM_SHADOW = 'shadow-[0_1px_0_0_var(--color-accent-3)]';
+const ROW_BOTTOM_SHADOW = "shadow-[0_1px_0_0_var(--color-accent-3)]";
 
 interface SortableRowProps<TData extends DataTableRow> {
   row: Row<TData>;
@@ -54,7 +54,7 @@ const SortableRow = <TData extends DataTableRow>({
   children,
 }: SortableRowProps<TData>) => {
   const { setNodeRef, transform, transition, isDragging } = useSortable({
-    id: row.original.id ?? '',
+    id: row.original.id ?? "",
   });
 
   const style = {
@@ -67,8 +67,8 @@ const SortableRow = <TData extends DataTableRow>({
     <TableRow
       ref={setNodeRef}
       style={style}
-      data-state={row.getIsSelected() && 'selected'}
-      className={cn('text-accent-6 hover:bg-gray-50', ROW_BOTTOM_SHADOW)}
+      data-state={row.getIsSelected() && "selected"}
+      className={cn("text-accent-6 hover:bg-gray-50", ROW_BOTTOM_SHADOW)}
     >
       {children}
     </TableRow>
@@ -100,26 +100,26 @@ export function DataTable<TData extends DataTableRow>({
   const tableColumns: ColumnDef<TData, unknown>[] = enableRowSelection
     ? [
         {
-          id: 'select',
+          id: "select",
           header: ({ table }) => (
             <Checkbox
               checked={
                 table.getIsAllPageRowsSelected() ||
-                (table.getIsSomePageRowsSelected() ? 'indeterminate' : false)
+                (table.getIsSomePageRowsSelected() ? "indeterminate" : false)
               }
               onCheckedChange={(value) =>
                 table.toggleAllPageRowsSelected(!!value)
               }
-              aria-label='Select all'
-              className='mx-2'
+              aria-label="Select all"
+              className="mx-2"
             />
           ),
           cell: ({ row }) => (
             <Checkbox
               checked={row.getIsSelected()}
               onCheckedChange={(value) => row.toggleSelected(!!value)}
-              aria-label='Select row'
-              className='mx-2'
+              aria-label="Select row"
+              className="mx-2"
             />
           ),
           enableSorting: false,
@@ -168,20 +168,20 @@ export function DataTable<TData extends DataTableRow>({
   }, [onSelectionChange, rowSelection, table]);
 
   return (
-    <div className='mt-2 flex flex-col'>
+    <div className="mt-2 flex flex-col">
       {/* Scrollable table container */}
 
-      <Table className='border-separate border-spacing-0 rounded-sm border'>
-        <TableHeader className='bg-muted'>
+      <Table className="border-separate border-spacing-0 rounded-sm border">
+        <TableHeader className="bg-muted">
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map((header, index) => (
                 <TableHead
                   key={header.id}
                   className={cn(
-                    index > 1 ? 'border-border border-l' : '',
-                    index === headerGroup.headers.length - 1 && 'rounded-tr-md',
-                    '[&>button]:font-semibold',
+                    index > 1 ? "border-border border-l" : "",
+                    index === headerGroup.headers.length - 1 && "rounded-tr-md",
+                    "[&>button]:font-semibold",
                   )}
                 >
                   {flexRender(
@@ -196,14 +196,14 @@ export function DataTable<TData extends DataTableRow>({
 
         <TableBody>
           <SortableContext
-            items={data.map((item) => item.id ?? '')}
+            items={data.map((item) => item.id ?? "")}
             strategy={verticalListSortingStrategy}
           >
             {table.getRowModel().rows.length > 0 ? (
               table.getRowModel().rows.map((row) => (
                 <SortableRow<TData> key={row.id} row={row}>
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className='text-normal-text'>
+                    <TableCell key={cell.id} className="text-normal-text">
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext(),
@@ -218,11 +218,11 @@ export function DataTable<TData extends DataTableRow>({
                   colSpan={
                     enableRowSelection ? columns.length + 2 : columns.length + 1
                   }
-                  className='h-24 text-center'
+                  className="h-24 text-center"
                 >
                   <EmptyData
-                    title='No results'
-                    description='There are no results as of the moment...'
+                    title="No results"
+                    description="There are no results as of the moment..."
                   />
                 </TableCell>
               </TableRow>

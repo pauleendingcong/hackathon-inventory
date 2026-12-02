@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
 import {
   type Control,
   Controller,
   type FieldValues,
   type Path,
-} from 'react-hook-form';
-import { type LucideIcon } from 'lucide-react';
-import { Switch } from '@/components/custom/Switch';
-import { cn } from '@/lib/utils';
+} from "react-hook-form";
+import { type LucideIcon } from "lucide-react";
+import { Switch } from "@/components/custom/Switch";
+import { cn } from "@/src/lib/utils";
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldLabel,
-} from '@/components/custom/Field';
+} from "@/components/custom/Field";
 
 interface FormSwitchFieldProps<T extends FieldValues> {
   control: Control<T>;
@@ -41,7 +41,7 @@ export function FormSwitchField<T extends FieldValues>({
   disabled = false,
   checked,
   onCheckedChange,
-  className = '',
+  className = "",
 }: Readonly<FormSwitchFieldProps<T>>) {
   return (
     <Controller
@@ -49,9 +49,9 @@ export function FormSwitchField<T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <Field
-          orientation='horizontal'
+          orientation="horizontal"
           data-disabled={disabled}
-          className={cn('gap-4 rounded-lg border px-4 py-2', className)}
+          className={cn("gap-4 rounded-lg border px-4 py-2", className)}
         >
           <Switch
             id={name}
@@ -73,9 +73,9 @@ export function FormSwitchField<T extends FieldValues>({
           <FieldContent>
             <FieldLabel
               htmlFor={name}
-              className='text-body-medium-medium cursor-pointer'
+              className="text-body-medium-medium cursor-pointer"
             >
-              {Icon && <Icon className='size-4' />}
+              {Icon && <Icon className="size-4" />}
               {label}
             </FieldLabel>
             <FieldDescription>{description}</FieldDescription>

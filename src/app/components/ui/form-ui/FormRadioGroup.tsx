@@ -1,14 +1,14 @@
-import * as React from 'react';
+import * as React from "react";
 import {
   type Control,
   Controller,
   type FieldPath,
   type FieldValues,
-} from 'react-hook-form';
+} from "react-hook-form";
 
-import { cn } from '@/lib/utils';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Field, FieldLabel, FieldError } from '@/components/ui/field';
+import { cn } from "@/src/lib/utils";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 
 export interface FormRadioGroupOption {
   value: string;
@@ -45,10 +45,10 @@ interface FormRadioGroupProps<T extends FieldValues> {
 
 const DEFAULT_CIRCLE: Required<FormRadioGroupCircleStyle> = {
   size: 18,
-  selectedStroke: 'var(--Primary-2, #7A9800)',
-  selectedFill: 'var(--Primary-1, #F0F7D4)',
-  selectedDot: 'var(--Primary-2, #7A9800)',
-  unselectedStroke: 'var(--Accent-3, #E5E5E5)',
+  selectedStroke: "var(--Primary-2, #7A9800)",
+  selectedFill: "var(--Primary-1, #F0F7D4)",
+  selectedDot: "var(--Primary-2, #7A9800)",
+  unselectedStroke: "var(--Accent-3, #E5E5E5)",
 };
 
 export function FormRadioGroup<T extends FieldValues>({
@@ -76,20 +76,20 @@ export function FormRadioGroup<T extends FieldValues>({
         return (
           <Field
             data-invalid={fieldState.invalid}
-            className={cn('space-y-2', className)}
+            className={cn("space-y-2", className)}
           >
-            <div className='flex items-center justify-between gap-2'>
-              <FieldLabel className='gap-1 leading-none'>
-                {label} {required && <span className='text-rejected'>*</span>}
+            <div className="flex items-center justify-between gap-2">
+              <FieldLabel className="gap-1 leading-none">
+                {label} {required && <span className="text-rejected">*</span>}
               </FieldLabel>
-              {labelAction && <div className='shrink-0'>{labelAction}</div>}
+              {labelAction && <div className="shrink-0">{labelAction}</div>}
             </div>
 
             <RadioGroup
               value={currentValue}
               onValueChange={field.onChange}
               disabled={disabled}
-              className='flex gap-3'
+              className="flex gap-3"
             >
               {options.map((option) => {
                 const isSelected = currentValue === option.value;
@@ -97,24 +97,24 @@ export function FormRadioGroup<T extends FieldValues>({
                   <label
                     key={option.value}
                     className={cn(
-                      'flex flex-1 cursor-pointer items-center gap-2.5 rounded-md border px-4 py-2 shadow-[0_1px_2px_0_rgba(0,0,0,0.10)] transition-colors',
+                      "flex flex-1 cursor-pointer items-center gap-2.5 rounded-md border px-4 py-2 shadow-[0_1px_2px_0_rgba(0,0,0,0.10)] transition-colors",
                       isSelected
-                        ? 'border-(--Primary-2,#7A9800)'
-                        : 'border-(--Accent-3,#E5E5E5) hover:bg-(--Accent-2,#F8F8F8)',
-                      disabled && 'cursor-not-allowed opacity-50',
+                        ? "border-(--Primary-2,#7A9800)"
+                        : "border-(--Accent-3,#E5E5E5) hover:bg-(--Accent-2,#F8F8F8)",
+                      disabled && "cursor-not-allowed opacity-50",
                     )}
                   >
                     {/* Hidden native radio for a11y — visuals handled by custom circle below */}
                     <RadioGroupItem
                       value={option.value}
                       id={`${name}-${option.value}`}
-                      className='sr-only'
+                      className="sr-only"
                     />
 
                     {/* Custom circle */}
                     <span
                       aria-hidden
-                      className='flex shrink-0 items-center justify-center overflow-hidden rounded-full border-2 transition-colors'
+                      className="flex shrink-0 items-center justify-center overflow-hidden rounded-full border-2 transition-colors"
                       style={{
                         width: circle.size,
                         height: circle.size,
@@ -123,12 +123,12 @@ export function FormRadioGroup<T extends FieldValues>({
                           : circle.unselectedStroke,
                         backgroundColor: isSelected
                           ? circle.selectedFill
-                          : 'transparent',
+                          : "transparent",
                       }}
                     >
                       {isSelected && (
                         <span
-                          className='rounded-full'
+                          className="rounded-full"
                           style={{
                             width: dotSize,
                             height: dotSize,
@@ -140,10 +140,10 @@ export function FormRadioGroup<T extends FieldValues>({
 
                     <span
                       className={cn(
-                        'text-normal-text select-none',
+                        "text-normal-text select-none",
                         isSelected
-                          ? 'text-accent-6 font-medium'
-                          : 'text-muted-foreground',
+                          ? "text-accent-6 font-medium"
+                          : "text-muted-foreground",
                       )}
                     >
                       {option.label}

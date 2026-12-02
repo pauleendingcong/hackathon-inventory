@@ -1,22 +1,22 @@
-import * as React from 'react';
-import { format } from 'date-fns';
-import { Calendar as CalendarIcon } from 'lucide-react';
+import * as React from "react";
+import { format } from "date-fns";
+import { Calendar as CalendarIcon } from "lucide-react";
 import {
   type Control,
   Controller,
   type FieldPath,
   type FieldValues,
-} from 'react-hook-form';
+} from "react-hook-form";
 
-import { cn } from '@/lib/utils';
-import { Button } from '@/components/custom/button';
-import { Calendar } from '@/components/ui/calendar';
+import { cn } from "@/src/lib/utils";
+import { Button } from "@/components/custom/button";
+import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@/components/ui/popover';
-import { Field, FieldLabel, FieldError } from '@/components/ui/field';
+} from "@/components/ui/popover";
+import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 
 const currentYear = new Date().getFullYear();
 
@@ -25,7 +25,7 @@ const currentYear = new Date().getFullYear();
  * label, `selected`, and `defaultMonth` to avoid duplicated nested ternaries. */
 function parseFieldDate(value: unknown): Date | undefined {
   let candidate: Date | null = null;
-  if (typeof value === 'string' && value) {
+  if (typeof value === "string" && value) {
     candidate = new Date(value);
   } else if (value instanceof Date) {
     candidate = value;
@@ -56,7 +56,7 @@ export function FormDateNav<T extends FieldValues>({
   control,
   name,
   label,
-  placeholder = 'Select a date',
+  placeholder = "Select a date",
   disabled = false,
   disabledDates,
   disablePastAndToday = false,
@@ -74,38 +74,38 @@ export function FormDateNav<T extends FieldValues>({
       name={name}
       render={({ field, fieldState }) => (
         <Field data-invalid={fieldState.invalid} className={className}>
-          <FieldLabel className='gap-1'>
-            {label} {required && <span className='text-rejected'>*</span>}
+          <FieldLabel className="gap-1">
+            {label} {required && <span className="text-rejected">*</span>}
           </FieldLabel>
 
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
               <Button
-                preset='c'
+                preset="c"
                 disabled={disabled}
                 className={cn(
-                  'text-muted-foreground hover:bg-accent hover:text-foreground w-full justify-start font-normal active:bg-transparent',
-                  field.value && 'text-accent-6',
-                  fieldState.invalid && 'border-destructive',
+                  "text-muted-foreground hover:bg-accent hover:text-foreground w-full justify-start font-normal active:bg-transparent",
+                  field.value && "text-accent-6",
+                  fieldState.invalid && "border-destructive",
                 )}
                 data-invalid={fieldState.invalid}
                 startIcon={<CalendarIcon />}
               >
                 {(() => {
                   const parsed = parseFieldDate(field.value);
-                  return parsed ? format(parsed, 'dd-MM-yyyy') : placeholder;
+                  return parsed ? format(parsed, "dd-MM-yyyy") : placeholder;
                 })()}
               </Button>
             </PopoverTrigger>
 
             <PopoverContent
-              className='w-auto overflow-hidden p-0'
-              align='start'
+              className="w-auto overflow-hidden p-0"
+              align="start"
             >
               {/* captionLayout="dropdown" gives shadcn's built-in month/year dropdowns */}
               <Calendar
-                mode='single'
-                captionLayout='dropdown'
+                mode="single"
+                captionLayout="dropdown"
                 startMonth={new Date(currentYear - 100, 0)}
                 endMonth={new Date(currentYear + maxYearOffset, 11)}
                 selected={parseFieldDate(field.value)}
@@ -146,7 +146,7 @@ export function FormDateNav<T extends FieldValues>({
                         (d) => d.getTime() === date.getTime(),
                       );
                     }
-                    if (typeof disabledDates === 'function') {
+                    if (typeof disabledDates === "function") {
                       return disabledDates(date);
                     }
                   }

@@ -7,7 +7,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/src/app/components/ui/table";
 import {
   Dialog,
   DialogContent,
@@ -15,8 +15,8 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogDescription,
-} from "@/components/ui/dialog";
-import { Button } from "./ui/button";
+} from "@/src/app/components/ui/dialog";
+import { Button } from "../ui/button";
 import { Pencil } from "lucide-react";
 import AddForm from "@/src/features/inventory/components/AddForm";
 import DeleteStockButton from "./delete-stock-button";

@@ -7,9 +7,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import StockTable from "@/components/stock-table";
+} from "@/src/app/components/ui/dialog";
+import { Button } from "@/src/app/components/ui/button";
+import StockTable from "@/src/app/components/custom/stock-table";
 import AddForm from "@/src/features/inventory/components/AddForm";
 
 export default async function InventoryTable() {
@@ -20,9 +20,7 @@ export default async function InventoryTable() {
       <div className="flex justify-end">
         <Dialog>
           <DialogTrigger>
-            <Button>
-              Add Stock 
-            </Button>
+            <Button>Add Stock</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>

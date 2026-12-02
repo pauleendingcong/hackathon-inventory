@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useRef } from 'react';
-import { Input } from '../input';
-import { cn } from '@/lib/utils';
-import { FormBase } from './FormBase';
-import { type FormControlProps } from './types';
-import { type FieldPath, type FieldValues } from 'react-hook-form';
+import { useState, useEffect, useRef } from "react";
+import { Input } from "../input";
+import { cn } from "@/src/lib/utils";
+import { FormBase } from "./FormBase";
+import { type FormControlProps } from "./types";
+import { type FieldPath, type FieldValues } from "react-hook-form";
 
 type FormDecimalInputProps<
   TFieldValues extends FieldValues = FieldValues,
@@ -69,7 +69,7 @@ const DecimalInputInner = ({
   onValueChange,
 }: InnerProps) => {
   const [display, setDisplay] = useState<string>(
-    field.value == null ? '' : String(field.value),
+    field.value == null ? "" : String(field.value),
   );
 
   // Track whether the user is currently editing so we never let an external
@@ -84,10 +84,10 @@ const DecimalInputInner = ({
     }
 
     const rhfAsNumber = field.value == null ? undefined : Number(field.value);
-    const displayAsNumber = display === '' ? undefined : Number(display);
+    const displayAsNumber = display === "" ? undefined : Number(display);
 
     if (displayAsNumber !== rhfAsNumber) {
-      setDisplay(field.value == null ? '' : String(field.value));
+      setDisplay(field.value == null ? "" : String(field.value));
     }
   }, [field.value, display]);
 
@@ -106,15 +106,15 @@ const DecimalInputInner = ({
     setDisplay(raw);
 
     const next: number | undefined =
-      raw === '' || raw.endsWith('.') ? undefined : Number(raw);
+      raw === "" || raw.endsWith(".") ? undefined : Number(raw);
 
     field.onChange(next);
     onValueChange?.(next);
   };
 
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-    const trimmed = e.target.value.replace(/\.$/, '');
-    const committed = trimmed === '' ? undefined : Number(trimmed);
+    const trimmed = e.target.value.replace(/\.$/, "");
+    const committed = trimmed === "" ? undefined : Number(trimmed);
 
     setDisplay(trimmed);
     field.onChange(committed);
@@ -126,15 +126,15 @@ const DecimalInputInner = ({
   };
 
   return (
-    <div className='relative'>
+    <div className="relative">
       {startadornment && (
-        <div className='text-muted-foreground absolute top-1/2 left-3 flex -translate-y-1/2 items-center [&>svg]:size-4'>
+        <div className="text-muted-foreground absolute top-1/2 left-3 flex -translate-y-1/2 items-center [&>svg]:size-4">
           {startadornment}
         </div>
       )}
 
       {endadornment && (
-        <div className='text-muted-foreground absolute top-1/2 right-3 flex -translate-y-1/2 items-center [&>svg]:size-4'>
+        <div className="text-muted-foreground absolute top-1/2 right-3 flex -translate-y-1/2 items-center [&>svg]:size-4">
           {endadornment}
         </div>
       )}
@@ -142,14 +142,14 @@ const DecimalInputInner = ({
       <Input
         value={display}
         placeholder={field.placeholder}
-        inputMode='decimal'
-        type='text'
+        inputMode="decimal"
+        type="text"
         disabled={field.disabled}
         onChange={handleChange}
         onBlur={handleBlur}
         className={cn(
-          startadornment && 'pl-9',
-          endadornment && 'pr-12',
+          startadornment && "pl-9",
+          endadornment && "pr-12",
           field.className,
         )}
       />

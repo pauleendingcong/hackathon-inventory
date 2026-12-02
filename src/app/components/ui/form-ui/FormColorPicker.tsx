@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 /**
  * FormColorPickerField
@@ -18,18 +18,18 @@
  *   npm install react-colorful
  */
 
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Controller,
   type Control,
   type FieldValues,
   type Path,
-} from 'react-hook-form';
-import { HexColorPicker } from 'react-colorful';
-import { FieldError } from '@/components/ui/field'; // adjust to your project's field primitives
-import { cn } from '@/lib/utils';
-import { Label } from '../label';
-import { Popover, PopoverContent, PopoverTrigger } from '../popover';
+} from "react-hook-form";
+import { HexColorPicker } from "react-colorful";
+import { FieldError } from "@/components/ui/field"; // adjust to your project's field primitives
+import { cn } from "@/src/lib/utils";
+import { Label } from "../label";
+import { Popover, PopoverContent, PopoverTrigger } from "../popover";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -37,7 +37,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '../popover';
 
 /** Ensure the string is a valid 6-char hex (with or without leading #). */
 function normalizeHex(value: string): string {
-  const stripped = value.replace(/^#/, '');
+  const stripped = value.replace(/^#/, "");
   if (/^[0-9a-fA-F]{6}$/.test(stripped)) {
     return `#${stripped.toUpperCase()}`;
   }
@@ -69,7 +69,7 @@ function ColorPickerAtom({
   // When the field is not focused we display the prop `value` directly,
   // which keeps the input in sync with external changes without needing
   // an effect or accessing a ref during render.
-  const [localInput, setLocalInput] = useState('');
+  const [localInput, setLocalInput] = useState("");
   const [isFocused, setIsFocused] = useState(false);
 
   // Displayed text: live local state while the user is typing, prop value otherwise.
@@ -87,7 +87,7 @@ function ColorPickerAtom({
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let raw = e.target.value;
     // Auto-prepend # if user starts typing without it
-    if (raw && !raw.startsWith('#')) {
+    if (raw && !raw.startsWith("#")) {
       raw = `#${raw}`;
     }
     setLocalInput(raw);
@@ -107,30 +107,30 @@ function ColorPickerAtom({
     // automatically reverts to displaying the last valid prop value.
   };
 
-  const displayColor = isValidHex(value) ? value : '#6366F1';
+  const displayColor = isValidHex(value) ? value : "#6366F1";
 
   return (
-    <div className='relative flex items-center gap-2'>
+    <div className="relative flex items-center gap-2">
       {/* Swatch button */}
       <Popover>
         <PopoverTrigger asChild>
           <button
-            type='button'
+            type="button"
             id={id}
             disabled={disabled}
             className={cn(
-              'border-accent-4 h-8.5 w-8.5 rounded-md border shadow-sm transition-all *:shrink-0',
-              'focus:outline-none',
-              disabled && 'cursor-not-allowed opacity-50',
+              "border-accent-4 h-8.5 w-8.5 rounded-md border shadow-sm transition-all *:shrink-0",
+              "focus:outline-none",
+              disabled && "cursor-not-allowed opacity-50",
             )}
             style={{ backgroundColor: displayColor }}
-            aria-label='Open color picker'
+            aria-label="Open color picker"
           />
         </PopoverTrigger>
         {/* Rendered in a portal so it escapes the dialog's overflow clipping. */}
-        <PopoverContent align='start' className='w-auto rounded-xl p-3'>
+        <PopoverContent align="start" className="w-auto rounded-xl p-3">
           <HexColorPicker color={displayColor} onChange={handlePickerChange} />
-          <p className='mt-2 text-center font-mono text-xs text-zinc-500'>
+          <p className="mt-2 text-center font-mono text-xs text-zinc-500">
             {displayColor}
           </p>
         </PopoverContent>
@@ -138,21 +138,21 @@ function ColorPickerAtom({
 
       {/* Hex text input */}
       <input
-        type='text'
+        type="text"
         value={inputValue}
         onChange={handleInputChange}
         onFocus={handleInputFocus}
         onBlur={handleInputBlur}
         disabled={disabled}
         maxLength={7}
-        placeholder='#000000'
+        placeholder="#000000"
         className={cn(
-          'h-9 w-full rounded-md border border-zinc-300 bg-white px-2 font-mono text-sm capitalize',
-          'focus:ring-2 focus:ring-zinc-400 focus:ring-offset-1 focus:outline-none',
-          'placeholder:text-zinc-400',
-          disabled && 'cursor-not-allowed opacity-50',
+          "h-9 w-full rounded-md border border-zinc-300 bg-white px-2 font-mono text-sm capitalize",
+          "focus:ring-2 focus:ring-zinc-400 focus:ring-offset-1 focus:outline-none",
+          "placeholder:text-zinc-400",
+          disabled && "cursor-not-allowed opacity-50",
         )}
-        aria-label='Hex color value'
+        aria-label="Hex color value"
       />
     </div>
   );
@@ -182,15 +182,15 @@ export function FormColorPickerField<TFieldValues extends FieldValues>({
       control={control}
       name={name}
       render={({ field, fieldState }) => (
-        <div className='flex flex-col gap-2.5'>
+        <div className="flex flex-col gap-2.5">
           {label && (
-            <Label htmlFor={id} className='text-body-medium-bold text-accent-6'>
+            <Label htmlFor={id} className="text-body-medium-bold text-accent-6">
               {label}
             </Label>
           )}
           <ColorPickerAtom
             id={id}
-            value={field.value ?? ''}
+            value={field.value ?? ""}
             onChange={field.onChange}
             disabled={disabled}
           />

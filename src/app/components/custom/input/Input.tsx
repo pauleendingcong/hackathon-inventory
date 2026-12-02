@@ -1,7 +1,7 @@
-import { cn } from '@/lib/utils';
-import type { InputProps } from '@/types/ui/input-props';
+import { cn } from "@/src/lib/utils";
+import type { InputProps } from "@/types/ui/input-props";
 
-import { inputVariants } from './inputVariants';
+import { inputVariants } from "./inputVariants";
 
 export const Input = ({
   className,
@@ -11,7 +11,7 @@ export const Input = ({
 }: Readonly<InputProps>) => (
   <input
     type={type}
-    data-slot='input'
+    data-slot="input"
     className={cn(inputVariants({ variant }), className)}
     {...props}
   />

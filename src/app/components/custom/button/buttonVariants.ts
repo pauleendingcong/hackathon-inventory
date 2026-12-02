@@ -1,6 +1,6 @@
-import { cva } from 'class-variance-authority';
+import { cva } from "class-variance-authority";
 
-import { cn } from '@/lib/utils';
+import { cn } from "@/src/lib/utils";
 
 /* --------------------------------------------------------------------------
    Shared fragments.
@@ -10,59 +10,59 @@ import { cn } from '@/lib/utils';
    -------------------------------------------------------------------------- */
 
 /** The resting surface of every outlined preset — A, C–F and H–O. */
-const OUTLINED = 'bg-accent-1 border border-accent-3';
+const OUTLINED = "bg-accent-1 border border-accent-3";
 
 /**
  * The hover surface shared by the outlined presets that darken on hover — C,
  * E, F and H. A, D and L–O deliberately do not: Figma moves their label colour
  * instead and leaves the fill at Accent/1.
  */
-const OUTLINED_HOVER = 'enabled:hover:bg-accent-2';
+const OUTLINED_HOVER = "enabled:hover:bg-accent-2";
 
 /** Desktop/Body/Medium/Regular — Roboto 14/18. */
-const TEXT_MD = 'text-body-medium-regular';
+const TEXT_MD = "text-body-medium-regular";
 
 /** Desktop/Body/Small/Regular — Roboto 12/16. */
-const TEXT_SM = 'text-body-small-regular';
+const TEXT_SM = "text-body-small-regular";
 
 /**
  * The brand label pair shared by D, E and L — the same two colours at three
  * different sizes, which is the whole reason a preset carries its box as well
  * as its colour.
  */
-const LABEL_BRAND = 'text-primary-2 enabled:hover:text-primary-1';
+const LABEL_BRAND = "text-primary-2 enabled:hover:text-primary-1";
 
 /** The neutral label shared by C, I and S. */
-const LABEL_NEUTRAL = 'text-accent-6';
+const LABEL_NEUTRAL = "text-accent-6";
 
 /**
  * The 34px box most presets share — A, B, C, D, G, J, K, P and Q: 16px of side
  * padding at Figma's 6px corner.
  */
-const BOX_MD = 'h-8.5 rounded-[6px] px-4';
+const BOX_MD = "h-8.5 rounded-[6px] px-4";
 
 /**
  * The chromeless treatment shared by P and R — no fill, border or shadow, and
  * the label rather than the surface moves on hover.
  */
 const CHROMELESS =
-  'bg-transparent text-accent-6 shadow-none enabled:hover:text-primary-3';
+  "bg-transparent text-accent-6 shadow-none enabled:hover:text-primary-3";
 
 /** The 36px box — I and O: 16px of side padding at the same 6px corner. */
-const BOX_LG = 'h-9 rounded-[6px] px-4';
+const BOX_LG = "h-9 rounded-[6px] px-4";
 
 /**
  * The 36px box the outlined status actions share — L, M and N: 12px of side
  * padding and a 6px gap, tighter on both counts than {@link BOX_LG}.
  */
-const BOX_LG_TIGHT = 'h-9 gap-1.5 rounded-[6px] px-3';
+const BOX_LG_TIGHT = "h-9 gap-1.5 rounded-[6px] px-3";
 
 /**
  * The 36px box the quick range uses — S: 15px of side padding and a 6px gap.
  * The odd 15px is Figma's, and is what keeps a selected range exactly as wide
  * as an unselected one.
  */
-const BOX_QUICK = 'h-9 gap-1.5 rounded-[6px] px-[15px]';
+const BOX_QUICK = "h-9 gap-1.5 rounded-[6px] px-[15px]";
 
 /**
  * The button's styles. `preset` is the only axis.
@@ -91,21 +91,21 @@ const BOX_QUICK = 'h-9 gap-1.5 rounded-[6px] px-[15px]';
 export const buttonVariants = cva(
   cn(
     // Layout & positioning
-    'inline-flex items-center justify-center gap-2.5 shrink-0',
+    "inline-flex items-center justify-center gap-2.5 shrink-0",
 
-    'whitespace-nowrap',
+    "whitespace-nowrap",
 
     // Interaction
-    'cursor-pointer transition-all shadow-sm border-0',
+    "cursor-pointer transition-all shadow-sm border-0",
 
     // Icons — always size-4, matching the 16px icons in every Figma frame.
-    '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4',
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4",
 
     // Disabled state. `cursor-not-allowed` only renders while the element still
     // receives pointer events, so clicks are blocked by the native `disabled`
     // attribute instead of `pointer-events-none`, and each preset guards its
     // own hover styles with `enabled:`.
-    'disabled:cursor-not-allowed disabled:opacity-50',
+    "disabled:cursor-not-allowed disabled:opacity-50",
   ),
   {
     variants: {
@@ -117,7 +117,7 @@ export const buttonVariants = cva(
           OUTLINED,
           TEXT_MD,
           BOX_MD,
-          'text-negative enabled:hover:text-rejected/80',
+          "text-negative enabled:hover:text-rejected/80",
         ),
 
         // B (6817:309746) — the primary filled action. Borderless; hover moves
@@ -125,7 +125,7 @@ export const buttonVariants = cva(
         b: cn(
           TEXT_MD,
           BOX_MD,
-          'bg-primary-2 text-accent-1 enabled:hover:bg-primary-1',
+          "bg-primary-2 text-accent-1 enabled:hover:bg-primary-1",
         ),
 
         // C (1663:97890) — the neutral outlined action.
@@ -141,7 +141,7 @@ export const buttonVariants = cva(
           OUTLINED,
           OUTLINED_HOVER,
           TEXT_SM,
-          'h-6 rounded-[6px] px-2',
+          "h-6 rounded-[6px] px-2",
           LABEL_BRAND,
         ),
 
@@ -152,15 +152,15 @@ export const buttonVariants = cva(
           OUTLINED,
           OUTLINED_HOVER,
           TEXT_SM,
-          'h-6 gap-1.25 rounded-[15px] px-2',
-          'text-accent-6 enabled:hover:text-accent-5',
+          "h-6 gap-1.25 rounded-[15px] px-2",
+          "text-accent-6 enabled:hover:text-accent-5",
         ),
 
         // G (6918:42289) — the filled destructive action. Borderless.
         g: cn(
           TEXT_MD,
           BOX_MD,
-          'bg-negative text-accent-1 enabled:hover:bg-negative/80',
+          "bg-negative text-accent-1 enabled:hover:bg-negative/80",
         ),
 
         // H (6936:293114) — outlined with a Primary/3 label, in a 36px box.
@@ -173,8 +173,8 @@ export const buttonVariants = cva(
           OUTLINED,
           OUTLINED_HOVER,
           TEXT_MD,
-          'h-9 rounded-[6px] px-4.5',
-          'text-primary-3',
+          "h-9 rounded-[6px] px-4.5",
+          "text-primary-3",
         ),
 
         // I (6936:293615) — the 36px outlined select/dropdown trigger.
@@ -192,14 +192,14 @@ export const buttonVariants = cva(
         j: cn(
           TEXT_MD,
           BOX_MD,
-          'bg-undo-served text-accent-1 enabled:hover:bg-undo-served/80',
+          "bg-undo-served text-accent-1 enabled:hover:bg-undo-served/80",
         ),
 
         // K (3288:55668) — the filled "served" action, J's counterpart.
         k: cn(
           TEXT_MD,
           BOX_MD,
-          'bg-served text-accent-1 enabled:hover:bg-served/80',
+          "bg-served text-accent-1 enabled:hover:bg-served/80",
         ),
 
         /* ------------------------------------------------------------------
@@ -226,7 +226,7 @@ export const buttonVariants = cva(
           OUTLINED,
           TEXT_MD,
           BOX_LG_TIGHT,
-          'text-served enabled:hover:text-served/80',
+          "text-served enabled:hover:text-served/80",
         ),
 
         // N (3107:386135, "Undo Served") — the outlined counterpart to J's
@@ -236,7 +236,7 @@ export const buttonVariants = cva(
           OUTLINED,
           TEXT_MD,
           BOX_LG_TIGHT,
-          'text-undo-served enabled:hover:text-undo-served/80',
+          "text-undo-served enabled:hover:text-undo-served/80",
         ),
 
         // O (3131:507757, "Filter") — I's box and resting label, but it hovers
@@ -249,7 +249,7 @@ export const buttonVariants = cva(
           OUTLINED,
           TEXT_MD,
           BOX_LG,
-          'text-accent-6 enabled:hover:text-primary-2',
+          "text-accent-6 enabled:hover:text-primary-2",
         ),
 
         /* ------------------------------------------------------------------
@@ -281,16 +281,16 @@ export const buttonVariants = cva(
         // a designer's confirmation.
         r: cn(
           CHROMELESS,
-          'text-[12px] leading-3.5 font-normal',
-          'h-5.5 gap-1.25 rounded-[4px] p-1',
-          '[&_svg]:size-3',
+          "text-[12px] leading-3.5 font-normal",
+          "h-5.5 gap-1.25 rounded-[4px] p-1",
+          "[&_svg]:size-3",
         ),
 
         // Q — a text link.
         q: cn(
           TEXT_MD,
           BOX_MD,
-          'text-primary-3 underline-offset-4 shadow-none enabled:hover:underline',
+          "text-primary-3 underline-offset-4 shadow-none enabled:hover:underline",
         ),
 
         // S (3733:288898) — Figma's Quick_Range. Its two states are Default and
@@ -309,14 +309,14 @@ export const buttonVariants = cva(
           TEXT_MD,
           BOX_QUICK,
           LABEL_NEUTRAL,
-          'aria-pressed:text-primary-2',
+          "aria-pressed:text-primary-2",
         ),
       },
     },
     defaultVariants: {
       // Matches what the removed `variant: 'default'` + `size: 'default'` pair
       // produced, so a bare `buttonVariants()` still yields the filled action.
-      preset: 'b',
+      preset: "b",
     },
   },
 );

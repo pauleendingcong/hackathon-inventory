@@ -1,12 +1,12 @@
-import * as React from 'react';
-import { Check, ChevronsUpDown } from 'lucide-react';
+import * as React from "react";
+import { Check, ChevronsUpDown } from "lucide-react";
 import {
   type Control,
   Controller,
   type FieldPath,
   type FieldValues,
-} from 'react-hook-form';
-import { Button } from '@/components/custom/button';
+} from "react-hook-form";
+import { Button } from "@/components/custom/button";
 import {
   Command,
   CommandEmpty,
@@ -15,13 +15,13 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from '@/components/ui/command';
+} from "@/components/ui/command";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@/components/ui/popover';
-import { cn } from '@/lib/utils';
+} from "@/components/ui/popover";
+import { cn } from "@/src/lib/utils";
 
 interface ComboboxOption {
   key: string;
@@ -51,9 +51,9 @@ export function FormComboboxGroup<T extends FieldValues>({
   control,
   name,
   label,
-  placeholder = 'Select an option...',
-  searchPlaceholder = 'Search...',
-  emptyMessage = 'No results found.',
+  placeholder = "Select an option...",
+  searchPlaceholder = "Search...",
+  emptyMessage = "No results found.",
   groups,
   disabled = false,
   className,
@@ -80,30 +80,30 @@ export function FormComboboxGroup<T extends FieldValues>({
         };
 
         return (
-          <div className={cn('flex flex-col gap-2', className)}>
-            <label className='text-accent-6 text-base leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70'>
-              {label} {required && <span className='text-rejected'>*</span>}
+          <div className={cn("flex flex-col gap-2", className)}>
+            <label className="text-accent-6 text-base leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+              {label} {required && <span className="text-rejected">*</span>}
             </label>
             <Popover open={open} onOpenChange={setOpen} modal>
               <PopoverTrigger asChild>
                 <Button
-                  preset='c'
-                  aria-haspopup='listbox'
+                  preset="c"
+                  aria-haspopup="listbox"
                   aria-expanded={open}
                   disabled={disabled}
                   className={cn(
-                    'w-full justify-between',
-                    !field.value && 'text-muted-foreground',
+                    "w-full justify-between",
+                    !field.value && "text-muted-foreground",
                   )}
                 >
                   {field.value
                     ? allOptions.find((option) => option.key === field.value)
                         ?.label
                     : placeholder}
-                  <ChevronsUpDown className='ml-2 h-4 w-4 shrink-0 opacity-50' />
+                  <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className='w-[--radix-popover-trigger-width] p-0'>
+              <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
                 <Command>
                   <CommandInput placeholder={searchPlaceholder} />
                   <CommandList>
@@ -119,10 +119,10 @@ export function FormComboboxGroup<T extends FieldValues>({
                             >
                               <Check
                                 className={cn(
-                                  'mr-2 h-4 w-4',
+                                  "mr-2 h-4 w-4",
                                   field.value === option.key
-                                    ? 'opacity-100'
-                                    : 'opacity-0',
+                                    ? "opacity-100"
+                                    : "opacity-0",
                                 )}
                               />
                               {option.label}
@@ -137,7 +137,7 @@ export function FormComboboxGroup<T extends FieldValues>({
               </PopoverContent>
             </Popover>
             {error && (
-              <p className='text-destructive text-sm font-medium'>
+              <p className="text-destructive text-sm font-medium">
                 {error.message}
               </p>
             )}

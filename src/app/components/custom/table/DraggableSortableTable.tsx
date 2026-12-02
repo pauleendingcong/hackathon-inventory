@@ -1,29 +1,29 @@
-'use client';
+"use client";
 
-import { type ReactNode } from 'react';
+import { type ReactNode } from "react";
 import {
   closestCenter,
   DndContext,
   type useSensors,
   type DragEndEvent,
   type UniqueIdentifier,
-} from '@dnd-kit/core';
-import { restrictToVerticalAxis } from '@dnd-kit/modifiers';
+} from "@dnd-kit/core";
+import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import {
   SortableContext,
   verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
-import { type Row, type Table } from '@tanstack/react-table';
+} from "@dnd-kit/sortable";
+import { type Row, type Table } from "@tanstack/react-table";
 import {
   Table as UiTable,
   TableBody,
   TableCell,
   TableRow,
-} from '@/components/ui/table';
-import { DraggableTableHeader } from './DraggableTableHeader';
-import { DraggableRow } from './DraggableRow';
-import { type LeaveRow } from '@/features/leave-management/schema/schema';
-import { type ShiftRequestRow } from '@/features/shifts/schema/schema';
+} from "@/src/app/components/ui/table";
+import { DraggableTableHeader } from "./DraggableTableHeader";
+import { DraggableRow } from "./DraggableRow";
+import { type LeaveRow } from "@/features/leave-management/schema/schema";
+import { type ShiftRequestRow } from "@/features/shifts/schema/schema";
 
 type RequestRow = LeaveRow | ShiftRequestRow;
 
@@ -35,8 +35,8 @@ export function DraggableSortableTable<TData extends RequestRow>({
   onDragEnd,
   onRowClick,
   emptyState,
-  wrapperClassName = 'overflow-hidden rounded-lg border',
-  headerVariant = 'default',
+  wrapperClassName = "overflow-hidden rounded-lg border",
+  headerVariant = "default",
 }: Readonly<{
   table: Table<TData>;
   dataIds: UniqueIdentifier[];
@@ -46,7 +46,7 @@ export function DraggableSortableTable<TData extends RequestRow>({
   onRowClick: (row: Row<RequestRow>) => void;
   emptyState: ReactNode;
   wrapperClassName?: string;
-  headerVariant?: 'default' | 'legacy';
+  headerVariant?: "default" | "legacy";
 }>) {
   return (
     <div className={wrapperClassName}>
@@ -58,7 +58,7 @@ export function DraggableSortableTable<TData extends RequestRow>({
         id={sortableId}
         autoScroll={false}
       >
-        <UiTable className='border-separate border-spacing-0 overflow-hidden rounded-md'>
+        <UiTable className="border-separate border-spacing-0 overflow-hidden rounded-md">
           <DraggableTableHeader table={table} variant={headerVariant} />
           <TableBody>
             {table.getRowModel().rows.length > 0 ? (
@@ -78,7 +78,7 @@ export function DraggableSortableTable<TData extends RequestRow>({
               <TableRow>
                 <TableCell
                   colSpan={table.getVisibleLeafColumns().length}
-                  className='h-24 text-center'
+                  className="h-24 text-center"
                 >
                   {emptyState}
                 </TableCell>

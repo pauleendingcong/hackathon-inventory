@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
-import { Button } from '@/components/custom/button';
-import { cn } from '@/lib/utils';
+import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
+import { Button } from "@/components/custom/button";
+import { cn } from "@/src/lib/utils";
 
 interface NumberStepperProps {
   min?: number;
@@ -36,27 +36,27 @@ export function NumberStepper({
   return (
     <div
       className={cn(
-        'bg-background flex w-full items-center gap-2 rounded-md border px-1 py-1',
-        disabled && 'cursor-not-allowed opacity-50',
+        "bg-background flex w-full items-center gap-2 rounded-md border px-1 py-1",
+        disabled && "cursor-not-allowed opacity-50",
         className,
       )}
     >
       <Button
-        type='button'
-        preset='p'
-        className='size-9 h-7 w-7 rounded-sm p-0'
+        type="button"
+        preset="p"
+        className="size-9 h-7 w-7 rounded-sm p-0"
         onClick={() => update(value - step)}
         disabled={disabled || value <= min}
       >
         <Minus size={14} />
       </Button>
 
-      <span className='w-full text-center text-sm select-none'>{value}</span>
+      <span className="w-full text-center text-sm select-none">{value}</span>
 
       <Button
-        type='button'
-        preset='p'
-        className='size-9 h-7 w-7 rounded-sm p-0'
+        type="button"
+        preset="p"
+        className="size-9 h-7 w-7 rounded-sm p-0"
         onClick={() => update(value + step)}
         disabled={disabled || value >= max}
       >

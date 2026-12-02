@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/custom/button';
+} from "@/src/app/components/ui/dialog";
+import { Button } from "@/components/custom/button";
 import {
   getShiftsByEmployee,
   type ShiftWithHasEntry,
-} from '@/features/time-in/server/getShiftsByEmployeeAction';
-import { CircleAlert, ClockAlert, ClockCheck, Loader2 } from 'lucide-react';
-import { formatDate } from '@/lib/utils/formatDate';
-import { useEmployeeContext } from '@/contexts';
-import { ContractTypeEnum } from '@/lib/enums';
+} from "@/features/time-in/server/getShiftsByEmployeeAction";
+import { CircleAlert, ClockAlert, ClockCheck, Loader2 } from "lucide-react";
+import { formatDate } from "@/lib/utils/formatDate";
+import { useEmployeeContext } from "@/contexts";
+import { ContractTypeEnum } from "@/lib/enums";
 
 type Props = Readonly<{
   userId: string | undefined;
@@ -54,10 +54,10 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
       setSelectedShift(null);
 
       try {
-        const result = await getShiftsByEmployee(userId ?? '');
+        const result = await getShiftsByEmployee(userId ?? "");
 
         if (!result.success || !result.data) {
-          throw new Error(result.error ?? 'Failed to fetch shifts');
+          throw new Error(result.error ?? "Failed to fetch shifts");
         }
 
         const todayShifts = result.data;
@@ -75,20 +75,20 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
             const endTime = shift.shift_version_details?.end_time;
 
             if (!startTime) {
-              return 'unknown' as const;
+              return "unknown" as const;
             }
 
-            const [startHour, startMinute] = startTime.split(':').map(Number);
+            const [startHour, startMinute] = startTime.split(":").map(Number);
             const shiftStart = new Date(shiftDate);
             shiftStart.setHours(startHour, startMinute, 0, 0);
 
             // Check if shift has ended with no clock-in → absent
             if (endTime && !shift.hasEntry) {
-              const [endHour, endMinute] = endTime.split(':').map(Number);
+              const [endHour, endMinute] = endTime.split(":").map(Number);
               const shiftEnd = new Date(shiftDate);
               shiftEnd.setHours(endHour, endMinute, 0, 0);
               if (now > shiftEnd) {
-                return 'absent' as const;
+                return "absent" as const;
               }
             }
 
@@ -96,19 +96,19 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
               (now.getTime() - shiftStart.getTime()) / 60_000;
 
             if (minutesPassed > OVERTIME_THRESHOLD_MINUTES) {
-              return 'late' as const;
+              return "late" as const;
             }
             if (minutesPassed >= -OVERTIME_THRESHOLD_MINUTES) {
-              return 'available' as const;
+              return "available" as const;
             }
-            return 'too_early' as const;
+            return "too_early" as const;
           });
 
-          const allAbsent = shiftStates.every((s) => s === 'absent');
+          const allAbsent = shiftStates.every((s) => s === "absent");
           const allLate = shiftStates.every(
-            (s) => s === 'late' || s === 'absent',
+            (s) => s === "late" || s === "absent",
           );
-          const allTooEarly = shiftStates.every((s) => s === 'too_early');
+          const allTooEarly = shiftStates.every((s) => s === "too_early");
 
           if (allAbsent) {
             setIsAbsent(true);
@@ -146,22 +146,22 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
   const renderDisplay = () => {
     if (loading) {
       return (
-        <div className='text-muted-foreground flex items-center justify-center gap-2 pt-4 pb-8'>
-          <Loader2 className='h-4 w-4 animate-spin' />
+        <div className="text-muted-foreground flex items-center justify-center gap-2 pt-4 pb-8">
+          <Loader2 className="h-4 w-4 animate-spin" />
           Checking if you have any shifts assigned today…
         </div>
       );
     } else if (shifts.length === 0) {
       return (
-        <div className='space-y-4'>
-          <div className='bg-alert/10 border-alert/20 rounded-lg border p-4'>
-            <div className='flex items-center gap-2'>
-              <CircleAlert className='text-alert size-4 shrink-0' />
-              <p className='text-alert font-medium'>
+        <div className="space-y-4">
+          <div className="bg-alert/10 border-alert/20 rounded-lg border p-4">
+            <div className="flex items-center gap-2">
+              <CircleAlert className="text-alert size-4 shrink-0" />
+              <p className="text-alert font-medium">
                 No scheduled shifts for today
               </p>
             </div>
-            <p className='text-alert/80 mt-1 text-sm'>
+            <p className="text-alert/80 mt-1 text-sm">
               You currently have no assigned shifts. You&apos;ll be notified
               when a shift is scheduled.
             </p>
@@ -169,10 +169,10 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
 
           {employeeInfo?.contract.contract_type === ContractTypeEnum.FIXED && (
             <Button
-              preset='b'
+              preset="b"
               onClick={handleOvertimeClick}
-              className='bg-undo-served hover:bg-undo-served/90 active:bg-undo-served/90 w-full text-white'
-              startIcon={<ClockAlert className='size-4' />}
+              className="bg-undo-served hover:bg-undo-served/90 active:bg-undo-served/90 w-full text-white"
+              startIcon={<ClockAlert className="size-4" />}
             >
               Track Overtime
             </Button>
@@ -183,28 +183,28 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
       return (
         <>
           {(isTooEarly || (shouldTriggerOvertime && !isLate)) && (
-            <div className='rounded-lg border border-[#FF9500]/30 bg-[#FF9500]/10 p-3 text-[#B26800]'>
-              <div className='flex items-center gap-3'>
-                <CircleAlert className='size-4 shrink-0' />
-                <p className='text-sm font-medium'>
+            <div className="rounded-lg border border-[#FF9500]/30 bg-[#FF9500]/10 p-3 text-[#B26800]">
+              <div className="flex items-center gap-3">
+                <CircleAlert className="size-4 shrink-0" />
+                <p className="text-sm font-medium">
                   Clock-in not available yet
                 </p>
               </div>
-              <p className='mt-1 text-sm'>
+              <p className="mt-1 text-sm">
                 {`Clock-in is only available ${OVERTIME_THRESHOLD_MINUTES} minutes before your scheduled shift. Please try again later.`}
               </p>
             </div>
           )}
 
           {isLate && !allClockedIn && (
-            <div className='bg-rejected/10 border-rejected/20 rounded-lg border p-3'>
-              <div className='flex items-center gap-3'>
-                <CircleAlert className='text-rejected size-4 shrink-0' />
-                <p className='text-rejected text-sm font-medium'>
+            <div className="bg-rejected/10 border-rejected/20 rounded-lg border p-3">
+              <div className="flex items-center gap-3">
+                <CircleAlert className="text-rejected size-4 shrink-0" />
+                <p className="text-rejected text-sm font-medium">
                   Late clock-in detected
                 </p>
               </div>
-              <p className='text-rejected/80 mt-1 text-sm'>
+              <p className="text-rejected/80 mt-1 text-sm">
                 You are beyond the {OVERTIME_THRESHOLD_MINUTES}-minute grace
                 period. Your attendance will be marked as late.
               </p>
@@ -212,27 +212,27 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
           )}
 
           {allClockedIn && (
-            <div className='bg-alert/10 border-alert/20 rounded-lg border p-3'>
-              <div className='flex items-center gap-3'>
-                <CircleAlert className='text-alert size-4 shrink-0' />
-                <p className='text-alert text-sm font-medium'>
+            <div className="bg-alert/10 border-alert/20 rounded-lg border p-3">
+              <div className="flex items-center gap-3">
+                <CircleAlert className="text-alert size-4 shrink-0" />
+                <p className="text-alert text-sm font-medium">
                   Already clocked in
                 </p>
               </div>
-              <p className='text-alert/80 mt-1 text-sm'>
+              <p className="text-alert/80 mt-1 text-sm">
                 You have already clocked in for all your shifts today.
               </p>
             </div>
           )}
 
           <div>
-            <p className='text-muted-foreground mb-2 text-sm font-medium tracking-wide'>
+            <p className="text-muted-foreground mb-2 text-sm font-medium tracking-wide">
               Select Shift
             </p>
-            <div className='space-y-2'>
+            <div className="space-y-2">
               {shifts.map((shift) => {
                 const shiftId =
-                  typeof shift._id === 'string'
+                  typeof shift._id === "string"
                     ? shift._id
                     : shift._id.toString();
                 const shiftEndTime = shift.shift_version_details?.end_time;
@@ -241,7 +241,7 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
                   if (!shiftEndTime || shift.hasEntry) {
                     return false;
                   }
-                  const [eh, em] = shiftEndTime.split(':').map(Number);
+                  const [eh, em] = shiftEndTime.split(":").map(Number);
                   const end = new Date(shiftDateVal);
                   end.setHours(eh, em, 0, 0);
                   return new Date() > end;
@@ -252,58 +252,58 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
                 const isSelected =
                   !blocked &&
                   selectedShift &&
-                  (typeof selectedShift._id === 'string'
+                  (typeof selectedShift._id === "string"
                     ? selectedShift._id === shiftId
                     : selectedShift._id.toString() === shiftId);
 
                 const shiftDate = new Date(shift.shift_date);
-                const startTime = shift.shift_version_details?.start_time ?? '';
-                const endTime = shift.shift_version_details?.end_time ?? '';
+                const startTime = shift.shift_version_details?.start_time ?? "";
+                const endTime = shift.shift_version_details?.end_time ?? "";
                 const categoryName =
-                  shift.shift_category_details?.shift_category_name ?? 'Shift';
-                const locationName = shift.location_name ?? '';
+                  shift.shift_category_details?.shift_category_name ?? "Shift";
+                const locationName = shift.location_name ?? "";
 
                 const shiftButtonClass = () => {
                   if (blocked) {
-                    return 'cursor-not-allowed opacity-40';
+                    return "cursor-not-allowed opacity-40";
                   }
                   if (isSelected) {
-                    return 'border-primary-3 bg-accent-2';
+                    return "border-primary-3 bg-accent-2";
                   }
-                  return 'border-border hover:border-primary-3 hover:bg-accent-2';
+                  return "border-border hover:border-primary-3 hover:bg-accent-2";
                 };
 
                 return (
                   <button
                     key={shiftId}
-                    type='button'
+                    type="button"
                     disabled={blocked}
                     onClick={() => !blocked && setSelectedShift(shift)}
                     className={`w-full rounded-lg border px-4 py-3 text-left transition-colors ${shiftButtonClass()}`}
                   >
-                    <div className='grid grid-cols-2 items-center gap-4'>
-                      <div className='flex items-center gap-2'>
-                        <span className='text-accent-6 font-medium'>
+                    <div className="grid grid-cols-2 items-center gap-4">
+                      <div className="flex items-center gap-2">
+                        <span className="text-accent-6 font-medium">
                           {categoryName}
                         </span>
                         {isShiftAbsent && (
-                          <span className='bg-accent-4 rounded-full border px-2 py-0.5 text-xs text-white'>
+                          <span className="bg-accent-4 rounded-full border px-2 py-0.5 text-xs text-white">
                             Absent
                           </span>
                         )}
                         {!isShiftAbsent && shift.hasEntry && (
-                          <span className='text-muted-foreground rounded-full border px-2 py-0.5 text-xs'>
+                          <span className="text-muted-foreground rounded-full border px-2 py-0.5 text-xs">
                             Already clocked in
                           </span>
                         )}
                       </div>
-                      <div className='flex flex-col gap-0.5'>
+                      <div className="flex flex-col gap-0.5">
                         {locationName && (
-                          <span className='text-muted-foreground flex items-center gap-1 text-sm'>
+                          <span className="text-muted-foreground flex items-center gap-1 text-sm">
                             {locationName}
                           </span>
                         )}
-                        <span className='text-muted-foreground text-sm'>
+                        <span className="text-muted-foreground text-sm">
                           {formatDate(shiftDate)} • {startTime} – {endTime}
                         </span>
                       </div>
@@ -314,22 +314,22 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
             </div>
           </div>
 
-          <div className='mt-4 flex gap-2'>
+          <div className="mt-4 flex gap-2">
             {employeeInfo?.contract.contract_type ===
               ContractTypeEnum.FIXED && (
               <Button
-                preset='b'
+                preset="b"
                 onClick={handleOvertimeClick}
                 disabled={!!selectedShift}
-                className='bg-undo-served hover:bg-undo-served/90 flex-1 text-white'
-                startIcon={<ClockAlert className='size-4' />}
+                className="bg-undo-served hover:bg-undo-served/90 flex-1 text-white"
+                startIcon={<ClockAlert className="size-4" />}
               >
                 Track Overtime
               </Button>
             )}
 
             <Button
-              preset='b'
+              preset="b"
               onClick={handleConfirm}
               disabled={
                 !selectedShift ||
@@ -338,8 +338,8 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
                 isAbsent ||
                 (shouldTriggerOvertime && !isLate)
               }
-              className='hover:bg-primary-2/90 flex-1 text-white'
-              startIcon={<ClockCheck className='size-4' />}
+              className="hover:bg-primary-2/90 flex-1 text-white"
+              startIcon={<ClockCheck className="size-4" />}
             >
               Clock In
             </Button>
@@ -351,14 +351,14 @@ export function SelectShiftModal({ userId, open, onClose, onConfirm }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className='w-180'>
-        <DialogHeader className='mb-6'>
+      <DialogContent className="w-180">
+        <DialogHeader className="mb-6">
           <DialogTitle>
-            <span className='text-subtitle-footer'>Select Your Shift</span>
+            <span className="text-subtitle-footer">Select Your Shift</span>
           </DialogTitle>
         </DialogHeader>
 
-        <div className='space-y-4'>{renderDisplay()}</div>
+        <div className="space-y-4">{renderDisplay()}</div>
       </DialogContent>
     </Dialog>
   );

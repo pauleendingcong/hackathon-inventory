@@ -1,12 +1,12 @@
-import * as React from 'react';
-import { Check, ChevronDown, X } from 'lucide-react';
+import * as React from "react";
+import { Check, ChevronDown, X } from "lucide-react";
 import {
   type Control,
   Controller,
   type FieldPath,
   type FieldValues,
-} from 'react-hook-form';
-import { Button } from '@/components/custom/button';
+} from "react-hook-form";
+import { Button } from "@/components/custom/button";
 import {
   Command,
   CommandEmpty,
@@ -14,13 +14,13 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '@/components/ui/command';
+} from "@/components/ui/command";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@/components/ui/popover';
-import { cn } from '@/lib/utils';
+} from "@/components/ui/popover";
+import { cn } from "@/src/lib/utils";
 
 interface ComboboxOption {
   key: string;
@@ -54,9 +54,9 @@ export function FormCombobox<T extends FieldValues>({
   startadornment,
   name,
   label,
-  placeholder = 'Select an option...',
-  searchPlaceholder = 'Search...',
-  emptyMessage = 'No results found.',
+  placeholder = "Select an option...",
+  searchPlaceholder = "Search...",
+  emptyMessage = "No results found.",
   options,
   disabled = false,
   className,
@@ -74,27 +74,27 @@ export function FormCombobox<T extends FieldValues>({
         const showClear = clearable && Boolean(field.value) && !disabled;
 
         return (
-          <div className={cn('flex flex-col gap-2.5', className)}>
-            <label className='text-accent-6 text-medium-text text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-70 2xl:text-base'>
-              {label} {required && <span className='text-rejected'>*</span>}
+          <div className={cn("flex flex-col gap-2.5", className)}>
+            <label className="text-accent-6 text-medium-text text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-70 2xl:text-base">
+              {label} {required && <span className="text-rejected">*</span>}
             </label>
-            <div className='flex items-center gap-1.5'>
+            <div className="flex items-center gap-1.5">
               <Popover open={open} onOpenChange={setOpen} modal>
                 <PopoverTrigger asChild>
                   <Button
-                    preset='c'
-                    aria-haspopup='listbox'
+                    preset="c"
+                    aria-haspopup="listbox"
                     aria-expanded={open}
                     disabled={disabled}
                     className={cn(
-                      'w-full min-w-0 flex-1 justify-between',
-                      !field.value && 'text-muted-foreground',
-                      error && 'border-destructive',
+                      "w-full min-w-0 flex-1 justify-between",
+                      !field.value && "text-muted-foreground",
+                      error && "border-destructive",
                     )}
                   >
-                    <div className='text-accent-6 flex items-center'>
+                    <div className="text-accent-6 flex items-center">
                       {startadornment && (
-                        <span className='text-muted-foreground mr-2 flex items-center [&>svg]:size-4'>
+                        <span className="text-muted-foreground mr-2 flex items-center [&>svg]:size-4">
                           {startadornment}
                         </span>
                       )}
@@ -104,13 +104,13 @@ export function FormCombobox<T extends FieldValues>({
                         : placeholder}
                     </div>
                     {!disabled && (
-                      <ChevronDown className='ml-2 h-4 w-4 shrink-0 opacity-50' />
+                      <ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                     )}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent
-                  align='start'
-                  className='w-[--radix-popover-trigger-width] p-0'
+                  align="start"
+                  className="w-[--radix-popover-trigger-width] p-0"
                 >
                   <Command>
                     <CommandInput placeholder={searchPlaceholder} />
@@ -128,10 +128,10 @@ export function FormCombobox<T extends FieldValues>({
                           >
                             <Check
                               className={cn(
-                                'mr-2 h-4 w-4',
+                                "mr-2 h-4 w-4",
                                 field.value === option.key
-                                  ? 'opacity-100'
-                                  : 'opacity-0',
+                                  ? "opacity-100"
+                                  : "opacity-0",
                               )}
                             />
                             {option.label}
@@ -144,21 +144,21 @@ export function FormCombobox<T extends FieldValues>({
               </Popover>
               {showClear && (
                 <Button
-                  className='size-8 p-0'
-                  type='button'
-                  preset='c'
+                  className="size-8 p-0"
+                  type="button"
+                  preset="c"
                   aria-label={`Clear ${label}`}
                   onClick={() => {
-                    field.onChange('');
+                    field.onChange("");
                     onClear?.();
                   }}
                 >
-                  <X className='h-4 w-4' />
+                  <X className="h-4 w-4" />
                 </Button>
               )}
             </div>
             {error && (
-              <p className='text-destructive text-sm font-normal 2xl:text-base'>
+              <p className="text-destructive text-sm font-normal 2xl:text-base">
                 {error.message}
               </p>
             )}

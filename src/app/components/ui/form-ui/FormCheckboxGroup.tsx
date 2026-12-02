@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { Checkbox } from '../checkbox';
-import { cn } from '@/lib/utils';
-import { FormBase } from './FormBase';
-import { type FormControlFunction } from './types';
-import { toStringArray } from './formValueHelpers';
+import { Checkbox } from "../checkbox";
+import { cn } from "@/src/lib/utils";
+import { FormBase } from "./FormBase";
+import { type FormControlFunction } from "./types";
+import { toStringArray } from "./formValueHelpers";
 
 export const FormCheckboxGroup: FormControlFunction = (props) => {
   return (
@@ -32,14 +32,14 @@ export const FormCheckboxGroup: FormControlFunction = (props) => {
         };
 
         return (
-          <div className='flex flex-col rounded-lg border'>
-            <div className='bg-muted grid grid-cols-7 place-items-center border-b text-sm font-medium 2xl:text-base'>
+          <div className="flex flex-col rounded-lg border">
+            <div className="bg-muted grid grid-cols-7 place-items-center border-b text-sm font-medium 2xl:text-base">
               {field.options?.map((option, idx) => (
                 <div
                   key={option.key}
                   className={cn(
-                    'text-normal-text text-accent-6 p-2',
-                    idx % 2 === 1 && 'w-full border-r border-l text-center',
+                    "text-normal-text text-accent-6 p-2",
+                    idx % 2 === 1 && "w-full border-r border-l text-center",
                   )}
                 >
                   {option.label}
@@ -47,7 +47,7 @@ export const FormCheckboxGroup: FormControlFunction = (props) => {
               ))}
             </div>
 
-            <div className='grid grid-cols-7 place-items-center gap-3 px-1 py-4'>
+            <div className="grid grid-cols-7 place-items-center gap-3 px-1 py-4">
               {field.options?.map((option) => {
                 const isChecked = selected.includes(option.key);
 
@@ -60,7 +60,7 @@ export const FormCheckboxGroup: FormControlFunction = (props) => {
                       toggle(option.key, checked === true)
                     }
                     disabled={field.disabled}
-                    className='data-[state=checked]:border-primary-1 data-[state=checked]:bg-primary-1 rounded border-2 2xl:size-5'
+                    className="data-[state=checked]:border-primary-1 data-[state=checked]:bg-primary-1 rounded border-2 2xl:size-5"
                   />
                 );
               })}

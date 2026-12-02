@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { Separator } from '@/components/ui/separator';
+import { Separator } from "@/components/ui/separator";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from '@/components/ui/tooltip';
-import { useEmployeeContext, useLocationContext } from '@/contexts';
-import { useUser } from '@/contexts/SessionWrapper';
-import { RoleEnum, ContractTypeEnum } from '@/lib/enums';
-import { cn } from '@/lib/utils';
+} from "@/components/ui/tooltip";
+import { useEmployeeContext, useLocationContext } from "@/contexts";
+import { useUser } from "@/contexts/SessionWrapper";
+import { RoleEnum, ContractTypeEnum } from "@/lib/enums";
+import { cn } from "@/src/lib/utils";
 import {
   Bell,
   Blocks,
@@ -23,12 +23,12 @@ import {
   // Globe,
   MapPin,
   UserLock,
-} from 'lucide-react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { type JSX, useEffect, useState, useMemo } from 'react';
+} from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { type JSX, useEffect, useState, useMemo } from "react";
 
-type GroupKey = 'GENERAL' | 'SETTINGS';
+type GroupKey = "GENERAL" | "SETTINGS";
 
 export interface SidebarProps {
   isCollapsed: boolean;
@@ -36,7 +36,7 @@ export interface SidebarProps {
 
 // Helper to check if a value is a valid MongoDB ObjectId
 const isValidObjectId = (value: unknown): value is string => {
-  return typeof value === 'string' && /^[a-fA-F0-9]{24}$/.test(value);
+  return typeof value === "string" && /^[a-fA-F0-9]{24}$/.test(value);
 };
 
 export default function SidebarContent({
@@ -49,7 +49,7 @@ export default function SidebarContent({
   const pathname = usePathname();
   const { currentLocation } = useLocationContext();
 
-  const group: GroupKey[] = ['GENERAL', 'SETTINGS'];
+  const group: GroupKey[] = ["GENERAL", "SETTINGS"];
 
   // Ensure component is mounted before using employeeInfo to avoid hydration issues
   useEffect(() => {
@@ -87,26 +87,26 @@ export default function SidebarContent({
   > = {
     GENERAL: [
       {
-        title: 'Dashboard',
+        title: "Dashboard",
         icon: <Blocks size={16} strokeWidth={1.5} />,
-        link: '/dashboard',
+        link: "/dashboard",
       },
       {
-        title: 'Notifications',
+        title: "Notifications",
         icon: <Bell size={16} strokeWidth={1.5} />,
-        link: '/notifications',
+        link: "/notifications",
         roles: [RoleEnum.ADMIN, RoleEnum.LOCATION_LEAD, RoleEnum.STAFF],
       },
       {
-        title: 'Location Management',
+        title: "Location Management",
         icon: <MapPin size={16} strokeWidth={1.5} />,
-        link: '/locations',
+        link: "/locations",
         roles: [RoleEnum.ADMIN],
       },
       {
-        title: 'Shift Management',
+        title: "Shift Management",
         icon: <CalendarSync size={16} strokeWidth={1.5} />,
-        link: '/shifts',
+        link: "/shifts",
         roles: [
           RoleEnum.ADMIN,
           RoleEnum.LOCATION_LEAD,
@@ -115,33 +115,33 @@ export default function SidebarContent({
         ],
       },
       {
-        title: 'Employee Management',
+        title: "Employee Management",
         icon: <FileUser size={16} strokeWidth={1.5} />,
-        link: '/employees',
+        link: "/employees",
         roles: [RoleEnum.ADMIN, RoleEnum.LOCATION_LEAD],
       },
       {
-        title: 'Leave Management',
+        title: "Leave Management",
         icon: <FileText size={16} strokeWidth={1.5} />,
-        link: '/leave-management',
+        link: "/leave-management",
         roles: leaveManagementRoles,
       },
       {
-        title: 'Overtime Management',
+        title: "Overtime Management",
         icon: <ClockFading size={16} strokeWidth={1.5} />,
-        link: '/overtime-management',
+        link: "/overtime-management",
         roles: overtimeManagementRoles,
       },
       {
-        title: 'Account Management',
+        title: "Account Management",
         icon: <UserLock size={16} strokeWidth={1.5} />,
-        link: '/account-management',
+        link: "/account-management",
         roles: [RoleEnum.LOCATION_LEAD, RoleEnum.STAFF],
       },
       {
-        title: 'Reports & Analytics',
+        title: "Reports & Analytics",
         icon: <ChartColumn size={16} strokeWidth={1.5} />,
-        link: '/reports',
+        link: "/reports",
         roles: [RoleEnum.ADMIN, RoleEnum.LOCATION_LEAD],
       },
     ],
@@ -165,9 +165,9 @@ export default function SidebarContent({
       //   roles: [RoleEnum.ADMIN],
       // },
       {
-        title: 'Audit Logs',
+        title: "Audit Logs",
         icon: <BookAudio size={16} strokeWidth={1.5} />,
-        link: '/audit-logs',
+        link: "/audit-logs",
         roles: [RoleEnum.ADMIN],
       },
       // The admin console (/admin-console) is deliberately absent. It writes
@@ -191,7 +191,7 @@ export default function SidebarContent({
 
   return (
     <TooltipProvider delayDuration={0}>
-      <div className='flex w-full flex-col'>
+      <div className="flex w-full flex-col">
         {group.map((item, idx) => {
           const visibleItems = groupItems[item].filter((i) => canView(i.roles));
 
@@ -200,12 +200,12 @@ export default function SidebarContent({
           }
 
           return (
-            <div key={item} className='w-full space-y-2'>
+            <div key={item} className="w-full space-y-2">
               {/* Group label — hidden when collapsed */}
               <h1
                 className={cn(
-                  'text-normal-text text-accent-5 overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out',
-                  isCollapsed ? 'max-h-0 opacity-0' : 'max-h-6 opacity-100',
+                  "text-normal-text text-accent-5 overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out",
+                  isCollapsed ? "max-h-0 opacity-0" : "max-h-6 opacity-100",
                 )}
               >
                 {item}
@@ -213,16 +213,16 @@ export default function SidebarContent({
 
               <div
                 className={cn(
-                  'flex w-full flex-col',
-                  isCollapsed ? 'gap-1' : 'gap-4',
+                  "flex w-full flex-col",
+                  isCollapsed ? "gap-1" : "gap-4",
                 )}
               >
                 {visibleItems.map((subItem) => {
                   const collapsedIconCls = cn(
-                    'flex h-10 w-10 items-center justify-center rounded-lg',
+                    "flex h-10 w-10 items-center justify-center rounded-lg",
                     pathname === subItem.link
-                      ? 'bg-primary-2/10 text-primary-2'
-                      : 'hover:bg-primary-2/10',
+                      ? "bg-primary-2/10 text-primary-2"
+                      : "hover:bg-primary-2/10",
                   );
 
                   return (
@@ -240,19 +240,19 @@ export default function SidebarContent({
                               }),
                           }}
                           className={cn(
-                            'flex w-full items-center transition-all duration-200',
+                            "flex w-full items-center transition-all duration-200",
                             isCollapsed
-                              ? 'h-10 justify-center gap-0'
-                              : 'hover:text-primary-2 cursor-pointer gap-2',
+                              ? "h-10 justify-center gap-0"
+                              : "hover:text-primary-2 cursor-pointer gap-2",
                             !isCollapsed &&
                               pathname === subItem.link &&
-                              'text-primary-2 font-medium',
+                              "text-primary-2 font-medium",
                           )}
                         >
                           <div
                             className={cn(
-                              'shrink-0',
-                              isCollapsed ? collapsedIconCls : 'size-4',
+                              "shrink-0",
+                              isCollapsed ? collapsedIconCls : "size-4",
                             )}
                           >
                             {subItem.icon}
@@ -260,10 +260,10 @@ export default function SidebarContent({
                           {/* Label — fades and collapses horizontally */}
                           <span
                             className={`text-normal-text ${cn(
-                              'overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out',
+                              "overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out",
                               isCollapsed
-                                ? 'w-0 opacity-0'
-                                : 'w-auto opacity-100',
+                                ? "w-0 opacity-0"
+                                : "w-auto opacity-100",
                             )}`}
                           >
                             {subItem.title}
@@ -271,7 +271,7 @@ export default function SidebarContent({
                         </Link>
                       </TooltipTrigger>
                       {isCollapsed && (
-                        <TooltipContent side='right' className='ml-2'>
+                        <TooltipContent side="right" className="ml-2">
                           <p>{subItem.title}</p>
                         </TooltipContent>
                       )}
@@ -280,7 +280,7 @@ export default function SidebarContent({
                 })}
               </div>
 
-              {idx < visibleGroups.length - 1 && <Separator className='my-6' />}
+              {idx < visibleGroups.length - 1 && <Separator className="my-6" />}
             </div>
           );
         })}

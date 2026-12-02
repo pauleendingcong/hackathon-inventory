@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { ChevronsUpDown, Check, X } from 'lucide-react';
-import { Popover, PopoverContent, PopoverTrigger } from '../popover';
-import { Button } from '@/components/custom/button';
+import { useState } from "react";
+import { ChevronsUpDown, Check, X } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "../popover";
+import { Button } from "@/components/custom/button";
 import {
   Command,
   CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
-} from '../command';
-import { Badge } from '../badge';
-import { cn } from '@/lib/utils';
-import { FormBase } from './FormBase';
-import { type FormControlFunction } from './types';
+} from "../command";
+import { Badge } from "../badge";
+import { cn } from "@/src/lib/utils";
+import { FormBase } from "./FormBase";
+import { type FormControlFunction } from "./types";
 
 export const FormMultiSelect: FormControlFunction = ({
   startadornment,
@@ -28,19 +28,19 @@ export const FormMultiSelect: FormControlFunction = ({
         const rawSelected = field.value;
         const normalize = (item: unknown) => {
           if (item == null) {
-            return '';
+            return "";
           }
-          if (typeof item === 'string') {
+          if (typeof item === "string") {
             return item;
           }
-          if (typeof item === 'number') {
+          if (typeof item === "number") {
             return String(item);
           }
-          if (typeof item === 'object') {
-            if ('_id' in item) {
+          if (typeof item === "object") {
+            if ("_id" in item) {
               return String((item as Record<string, unknown>)._id);
             }
-            if ('id' in item) {
+            if ("id" in item) {
               return String((item as Record<string, unknown>).id);
             }
             return String(item);
@@ -102,8 +102,8 @@ export const FormMultiSelect: FormControlFunction = ({
         const renderTriggerContent = () => {
           if (selected.length === 0) {
             return (
-              <span className='truncate'>
-                {field.placeholder || 'Select options...'}
+              <span className="truncate">
+                {field.placeholder || "Select options..."}
               </span>
             );
           }
@@ -115,27 +115,27 @@ export const FormMultiSelect: FormControlFunction = ({
             );
             return (
               <Badge
-                variant='secondary'
-                className='hover:bg-secondary text-accent-3 max-w-full'
+                variant="secondary"
+                className="hover:bg-secondary text-accent-3 max-w-full"
                 onClick={(e) => {
                   e.stopPropagation();
                   removeOption(selected[0]);
                 }}
               >
                 <span
-                  className='text-accent-6 text-caption truncate'
+                  className="text-accent-6 text-caption truncate"
                   title={option?.label}
                 >
-                  {truncateLabel(option?.label ?? '', 30)}
+                  {truncateLabel(option?.label ?? "", 30)}
                 </span>
-                <X className='text-accent-6 ml-1 size-3.25 shrink-0' />
+                <X className="text-accent-6 ml-1 size-3.25 shrink-0" />
               </Badge>
             );
           }
 
           // Show count for multiple selections
           return (
-            <span className='text-sm font-medium'>
+            <span className="text-sm font-medium">
               {selected.length} selected
             </span>
           );
@@ -145,39 +145,39 @@ export const FormMultiSelect: FormControlFunction = ({
           <Popover open={open} onOpenChange={setOpen} modal>
             <PopoverTrigger asChild disabled={field.disabled}>
               <Button
-                preset='c'
-                aria-haspopup='listbox'
+                preset="c"
+                aria-haspopup="listbox"
                 aria-expanded={open}
                 disabled={field.disabled}
                 className={cn(
-                  'hover:bg-accent hover:text-foreground relative h-9 w-full justify-between font-normal',
-                  field['aria-invalid'] && 'border-destructive',
-                  selected.length === 0 && 'text-muted-foreground',
+                  "hover:bg-accent hover:text-foreground relative h-9 w-full justify-between font-normal",
+                  field["aria-invalid"] && "border-destructive",
+                  selected.length === 0 && "text-muted-foreground",
                   props.className,
                 )}
-                data-invalid={field['aria-invalid']}
+                data-invalid={field["aria-invalid"]}
               >
-                <div className='flex min-h-6 flex-1 flex-wrap items-center gap-1 overflow-hidden pr-2'>
+                <div className="flex min-h-6 flex-1 flex-wrap items-center gap-1 overflow-hidden pr-2">
                   {startadornment && (
-                    <span className='text-muted-foreground mr-1 flex shrink-0 items-center [&>svg]:size-4'>
+                    <span className="text-muted-foreground mr-1 flex shrink-0 items-center [&>svg]:size-4">
                       {startadornment}
                     </span>
                   )}
                   {renderTriggerContent()}
                 </div>
-                <ChevronsUpDown className='ml-2 h-4 w-4 shrink-0 opacity-50' />
+                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
               </Button>
             </PopoverTrigger>
             <PopoverContent
-              className='w-(--radix-popover-trigger-width) p-0'
-              align='start'
-              side='top'
+              className="w-(--radix-popover-trigger-width) p-0"
+              align="start"
+              side="top"
               sideOffset={4}
             >
               <Command>
-                <CommandInput placeholder='Search options...' />
+                <CommandInput placeholder="Search options..." />
                 <CommandEmpty>No option found.</CommandEmpty>
-                <CommandGroup className='max-h-64 overflow-auto'>
+                <CommandGroup className="max-h-64 overflow-auto">
                   {props.options?.map((option) => {
                     const isSelected = selected.includes(option.key);
                     // For maxSelections=1, don't disable other options - allow replacement
@@ -191,20 +191,20 @@ export const FormMultiSelect: FormControlFunction = ({
                         onSelect={() => !isDisabled && toggleOption(option.key)}
                         disabled={isDisabled}
                         className={cn(
-                          'relative flex cursor-pointer items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm duration-200',
-                          'hover:bg-accent hover:text-primary-1',
-                          isSelected && 'bg-accent text-foreground',
-                          isDisabled && 'cursor-not-allowed opacity-50',
+                          "relative flex cursor-pointer items-center gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm duration-200",
+                          "hover:bg-accent hover:text-primary-1",
+                          isSelected && "bg-accent text-foreground",
+                          isDisabled && "cursor-not-allowed opacity-50",
                           option.className,
                         )}
                       >
-                        <span className='flex size-3.5 shrink-0 items-center justify-center'>
+                        <span className="flex size-3.5 shrink-0 items-center justify-center">
                           {isSelected && (
-                            <Check className='text-foreground size-4' />
+                            <Check className="text-foreground size-4" />
                           )}
                         </span>
 
-                        <span className='truncate' title={option.label}>
+                        <span className="truncate" title={option.label}>
                           {option.label}
                         </span>
                       </CommandItem>
@@ -213,8 +213,8 @@ export const FormMultiSelect: FormControlFunction = ({
                 </CommandGroup>
               </Command>
               {selected.length > 0 && (
-                <div className='border-t p-2'>
-                  <div className='flex flex-wrap gap-1'>
+                <div className="border-t p-2">
+                  <div className="flex flex-wrap gap-1">
                     {selected.map((key) => {
                       const option = props.options?.find(
                         (opt) => opt.key === key,
@@ -222,20 +222,20 @@ export const FormMultiSelect: FormControlFunction = ({
                       return (
                         <Badge
                           key={key}
-                          variant='secondary'
-                          className='hover:bg-secondary text-xs'
+                          variant="secondary"
+                          className="hover:bg-secondary text-xs"
                           onClick={(e) => {
                             e.stopPropagation();
                             removeOption(key);
                           }}
                         >
                           <span
-                            className='max-w-37.5 truncate'
+                            className="max-w-37.5 truncate"
                             title={option?.label}
                           >
-                            {truncateLabel(option?.label ?? '', 20)}
+                            {truncateLabel(option?.label ?? "", 20)}
                           </span>
-                          <X className='ml-1 h-3 w-3 shrink-0' />
+                          <X className="ml-1 h-3 w-3 shrink-0" />
                         </Badge>
                       );
                     })}

@@ -4,7 +4,7 @@
 
 import { Loader2, Trash2 } from "lucide-react";
 
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import {
   Dialog,
   DialogContent,
@@ -12,19 +12,19 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
+} from "@/src/app/components/ui/dialog";
 import { deleteItem } from "@/src/features/inventory/actions/deleteItem";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 interface Item {
-  itemName: string,
-  itemQuantity: string,
-  itemExpiry: string,
-  itemStatus: string,
+  itemName: string;
+  itemQuantity: string;
+  itemExpiry: string;
+  itemStatus: string;
 }
 
-export default function DeleteStockButton(stock : Item) {
+export default function DeleteStockButton(stock: Item) {
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
