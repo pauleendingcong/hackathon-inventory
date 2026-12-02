@@ -14,7 +14,7 @@ import AddForm from "@/src/features/inventory/components/AddForm";
 
 export default async function InventoryTable() {
   return (
-    <div className="flex flex-col gap-4 m-8">
+    <div className="flex flex-col gap-4 mx-8 ml-38 mr-38">
       <h1 className="text-2xl font-bold">Stocks</h1>
 
       <div className="flex justify-end">
