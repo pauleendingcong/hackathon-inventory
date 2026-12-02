@@ -75,7 +75,7 @@ export default async function StocksTable() {
                 </DialogContent>
               </Dialog>
 
-              {/* <DeleteStockButton stock={stock} /> */}
+              <DeleteStockButton stock={stock} />
             </TableCell>
           </TableRow>
         ))}

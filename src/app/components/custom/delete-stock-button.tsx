@@ -24,7 +24,11 @@ interface Item {
   itemStatus: string;
 }
 
-export default function DeleteStockButton(stock: Item) {
+export default function DeleteStockButton({
+  stock
+}:{
+  stock: Item
+}) {
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
