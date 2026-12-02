@@ -14,12 +14,12 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogDescription
 } from "@/components/ui/dialog";
 import { Button } from "./ui/button";
 import { Pencil } from "lucide-react";
+import AddForm from "@/src/features/inventory/components/AddForm";
 import DeleteStockButton from "./delete-stock-button";
-import StockForm from "./forms/stock-form";
-
 
 export default async function StocksTable() {
 const stocks = [
@@ -75,8 +75,12 @@ const stocks = [
                 <DialogContent>
                   <DialogHeader>
                     <DialogTitle>Edit Stock</DialogTitle>
-                    {/* <StockForm stock={stock} /> */}
+                      <DialogDescription>
+                        Edit your current stock.
+                      </DialogDescription>
                   </DialogHeader>
+                  {/* To be editted to be editting stock */}
+                  <AddForm/>
                 </DialogContent>
               </Dialog>
 
