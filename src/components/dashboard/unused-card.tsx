@@ -25,7 +25,7 @@ export default function UnusedCard(){
     }
 
     return(
-        <Card className="w-full max-w-sm">
+        <Card className="w-full max-w-sm w-[400px] h-[300px] flex justify-center space-y-4">
             <CardHeader>
                 <CardTitle>Is this still in the office?</CardTitle>
             </CardHeader>

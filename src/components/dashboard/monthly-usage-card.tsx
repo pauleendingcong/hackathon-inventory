@@ -42,14 +42,14 @@ export default function MonthlyUsageCard(){
     // const [currentTotal, setTotal] = useState();
 
     return(
-    <Card className="flex flex-col w-[250px]">
+    <Card className="flex flex-col w-[400px] h-[300px] justify-center">
       <CardHeader className="items-center pb-0">
         <CardTitle>Consumption this Month</CardTitle>
       </CardHeader>
-      <CardContent className="flex-1 pb-0">
+      <CardContent className="flex-1 pb-0 flex flex-row">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square h-[250px]"
         >
           <PieChart>
             <ChartTooltip
@@ -59,13 +59,10 @@ export default function MonthlyUsageCard(){
             <Pie data={chartData} dataKey="quantity" nameKey="group" />
           </PieChart>
         </ChartContainer>
-      </CardContent>
-      <CardFooter className="flex-col gap-2 text-sm">
-        <div className="flex items-center gap-2 leading-none font-medium">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
+        <div className="m-auto text-xl">
+            % Used
         </div>
-      </CardFooter>
-
+      </CardContent>
     </Card>
     );
 }

@@ -39,7 +39,7 @@ const expiringMockData = [
 export default function ExpiringCard(){
 
     return(
-        <Card className="w-full max-w-sm">
+        <Card className="w-full max-w-sm w-[400px] h-[300px] flex justify-center items-start">
             <CardHeader>
                 <CardTitle>Expiring</CardTitle>
             </CardHeader>

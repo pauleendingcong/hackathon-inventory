@@ -11,7 +11,7 @@ export default function Dashboard(){
     return(
         // Frontend
 
-        <main className="flex justify-center items-center space-x-8">
+        <main className="flex justify-center items-center space-x-8 my-8">
             <MonthlyUsageCard />
             <ExpiringCard />
             <UnusedCard />
