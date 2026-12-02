@@ -61,7 +61,7 @@ export default function MonthlyUsageCard(){
           </PieChart>
         </ChartContainer>
         <div className="m-auto text-xl">
-            % Used
+            60% Used
         </div>
       </CardContent>
     </Card>
