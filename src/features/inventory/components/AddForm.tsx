@@ -1,6 +1,5 @@
 'use client'
 
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Field, FieldGroup, FieldLabel } from '@/src/app/components/custom/Field'
 import { addItem } from '@/src/features/inventory/actions/addItem'
