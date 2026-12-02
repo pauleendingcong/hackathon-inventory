@@ -71,7 +71,7 @@ export default async function StocksTable() {
                     </DialogDescription>
                   </DialogHeader>
                   {/* To be editted to be editting stock */}
-                  <AddForm />
+                  <AddForm mode={'add'}/>
                 </DialogContent>
               </Dialog>
 
