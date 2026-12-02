@@ -13,15 +13,18 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-// import { deleteStock } from "@/server/stock";
+import { deleteItem } from "@/src/features/inventory/actions/deleteItem";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-interface DeleteStockProp {
-  stockId: string;
+interface Item {
+  itemName: string,
+  itemQuantity: string,
+  itemExpiry: string,
+  itemStatus: string,
 }
 
-export default function DeleteStockButton({ stockId }: DeleteStockProp) {
+export default function DeleteStockButton(stock : Item) {
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
@@ -29,7 +32,7 @@ export default function DeleteStockButton({ stockId }: DeleteStockProp) {
   const handleDelete = async () => {
     try {
       setIsLoading(true);
-    //   await deleteStock(stockId);
+      await deleteItem(stock);
       setIsOpen(false);
       router.refresh();
     } catch (error) {
