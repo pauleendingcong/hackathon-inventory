@@ -1,5 +1,5 @@
 //Jan Alfred Violanta
-//delete by id stock
+//delete by name stock
 "use client";
 
 import { Loader2, Trash2 } from "lucide-react";
