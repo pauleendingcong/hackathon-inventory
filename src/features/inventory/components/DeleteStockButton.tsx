@@ -4,7 +4,7 @@
 
 import { Loader2, Trash2 } from "lucide-react";
 
-import { Button } from "../ui/button";
+import { Button } from "../../../app/components/ui/button";
 import {
   Dialog,
   DialogContent,
