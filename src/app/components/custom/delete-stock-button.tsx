@@ -15,7 +15,6 @@ import {
 } from "@/src/app/components/ui/dialog";
 import { deleteItem } from "@/src/features/inventory/actions/deleteItem";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 
 interface Item {
   itemName: string;
@@ -31,14 +30,12 @@ export default function DeleteStockButton({
 }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const router = useRouter();
 
   const handleDelete = async () => {
     try {
       setIsLoading(true);
       await deleteItem(stock);
       setIsOpen(false);
-      router.refresh();
     } catch (error) {
       console.error(error);
     } finally {

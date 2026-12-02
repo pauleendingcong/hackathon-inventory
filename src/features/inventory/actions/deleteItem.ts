@@ -1,26 +1,28 @@
 //Jan Alfred Violanta
 //delete item
-import Item from "@/src/schema/Item"
+"use server";
+import Item from "@/src/schema/Item";
 
 interface Item {
-  itemName: string,
-  itemQuantity: string,
-  itemExpiry: string,
-  itemStatus: string,
+  itemName: string;
+  itemQuantity: string;
+  itemExpiry: string;
+  itemStatus: string;
 }
 
 export const deleteItem = async (item: Item) => {
   try {
-    const {
-      itemName,
-    } = item;
-    
-    const itemToBeDeleted = await Item.deleteOne({
-      name: itemName,
+    const { itemName, itemQuantity, itemExpiry, itemStatus } = item;
+
+    const serializedItem = new Item({
+      name: itemName.toString(),
+      quantity: itemQuantity.toString(),
+      expiry: itemExpiry.toString(),
+      status: itemStatus.toString(),
     });
-    console.log('item deleted', itemToBeDeleted)
-    
+
+    await Item.deleteOne(serializedItem);
   } catch (error) {
-    console.log(error)
+    console.log(error);
   }
-}
+};
