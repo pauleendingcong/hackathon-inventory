@@ -52,6 +52,7 @@ export default async function StocksTable() {
       <TableBody>
         {stocks.map((stock) => (
           <TableRow key={stock.itemName}>
+            <TableCell>{stock.itemName}</TableCell>
             <TableCell>{stock.itemQuantity}</TableCell>
             <TableCell>{stock.itemExpiry}</TableCell>
             <TableCell>{stock.itemStatus}</TableCell>
@@ -75,7 +76,7 @@ export default async function StocksTable() {
                 </DialogContent>
               </Dialog>
 
-              <DeleteStockButton stock={stock} />
+              {/* <DeleteStockButton stock={stock} /> */}
             </TableCell>
           </TableRow>
         ))}
