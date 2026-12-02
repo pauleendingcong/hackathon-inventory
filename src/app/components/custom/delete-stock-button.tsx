@@ -15,8 +15,10 @@ import {
 } from "@/src/app/components/ui/dialog";
 import { deleteItem } from "@/src/features/inventory/actions/deleteItem";
 import { useState } from "react";
+import { ObjectId } from "mongoose";
 
 interface Item {
+  itemId?: ObjectId;
   itemName: string;
   itemQuantity: string;
   itemExpiry: string;

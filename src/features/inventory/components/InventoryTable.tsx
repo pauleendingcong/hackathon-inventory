@@ -13,7 +13,7 @@ import StockTable from "@/src/app/components/custom/stock-table";
 import AddForm from "@/src/features/inventory/components/AddForm";
 import StockTableServer from "@/src/features/inventory/components/StockTableServer";
 
-export default async function InventoryTable() {
+export default function InventoryTable() {
   return (
     <div className="flex flex-col gap-4 mx-8 ml-38 mr-38">
       <h1 className="text-2xl font-bold">Stocks</h1>

@@ -8,13 +8,28 @@ import {
 } from "@/src/app/components/custom/Field";
 import { addItem } from "@/src/features/inventory/actions/addItem";
 import { useEffect, useState } from "react";
+import { editItem } from "@/src/features/inventory/actions/editItem";
 
-const AddForm = () => {
+interface Item {
+  itemName: string;
+  itemQuantity: string;
+  itemExpiry: string;
+  itemStatus: string;
+}
+
+const AddForm = ({
+  mode = 'add',
+  selectedItem
+}:{
+  mode?: string,
+  selectedItem?: Item
+}) => {
+
   const [item, setItem] = useState({
-    itemName: "",
-    itemQuantity: "",
-    itemExpiry: "",
-    itemStatus: "",
+    itemName: selectedItem?.itemName ?? '',
+    itemQuantity: selectedItem?.itemQuantity ?? '',
+    itemExpiry: selectedItem?.itemExpiry ?? '',
+    itemStatus: selectedItem?.itemStatus ?? '',
   });
 
   const handleItemChange = (e) => {
@@ -23,7 +38,11 @@ const AddForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await addItem(item);
+    if(mode === 'add'){
+      await addItem(item);  
+    }else{
+      await editItem(item);
+    }
   };
 
   useEffect(() => {
@@ -40,6 +59,7 @@ const AddForm = () => {
             placeholder="Bread"
             name="itemName"
             onChange={(e) => handleItemChange(e)}
+            value={item.itemName}
           />
         </Field>
         <Field>
@@ -49,6 +69,7 @@ const AddForm = () => {
             placeholder="2"
             name="itemQuantity"
             onChange={(e) => handleItemChange(e)}
+            value={item.itemQuantity}
           />
         </Field>
         <Field>
@@ -58,6 +79,7 @@ const AddForm = () => {
             placeholder="2/10/10"
             name="itemExpiry"
             onChange={(e) => handleItemChange(e)}
+            value={item.itemExpiry}
           />
         </Field>
         <Field>
@@ -67,6 +89,7 @@ const AddForm = () => {
             placeholder="consumed"
             name="itemStatus"
             onChange={(e) => handleItemChange(e)}
+            value={item.itemStatus}
           />
         </Field>
         <button className="bg-black text-white p-2 rounded-md">Submit</button>

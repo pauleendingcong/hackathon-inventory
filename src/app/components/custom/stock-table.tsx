@@ -22,7 +22,7 @@ import { Button } from "../ui/button";
 import { Pencil } from "lucide-react";
 import AddForm from "@/src/features/inventory/components/AddForm";
 import DeleteStockButton from "./delete-stock-button";
-import { useEffect } from "react";
+import {useState } from "react";
 interface Item {
   itemName: string;
   itemQuantity: string;
@@ -30,11 +30,12 @@ interface Item {
   itemStatus: string;
 }
 
-export default async function StocksTable({
+export default function StocksTable({
   items
 }:{
   items: Item[]
 }) {
+  const [selectedItem, setSelectedItem] = useState({});
 
   const stocks = items;
 
@@ -59,7 +60,7 @@ export default async function StocksTable({
             <TableCell className="text-right">
               <Dialog>
                 <DialogTrigger>
-                  <Button variant="ghost">
+                  <Button variant="ghost" onClick={()=>setSelectedItem(stock)}>
                     <Pencil className="size-4" />
                   </Button>
                 </DialogTrigger>
@@ -72,7 +73,7 @@ export default async function StocksTable({
                     </DialogDescription>
                   </DialogHeader>
                   {/* To be editted to be editting stock */}
-                  <AddForm />
+                  <AddForm mode={'edit'} selectedItem={selectedItem}/>
                 </DialogContent>
               </Dialog>
 
