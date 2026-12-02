@@ -2,6 +2,7 @@
 // Description: This component is used to display relevant first app opened information
 
 import ExpiringCard from "./expiring-card";
+import UnusedCard from "./unused-card";
 
 export default function Dashboard(){
     // Functions
@@ -9,8 +10,9 @@ export default function Dashboard(){
     return(
         // Frontend
 
-        <main className="flex justify-center items-center">
+        <main className="flex justify-center items-center space-x-8">
             <ExpiringCard />
+            <UnusedCard />
         </main>
     );
 }
