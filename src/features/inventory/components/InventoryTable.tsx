@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import StockTable from "@/components/stock-table";
+import AddForm from "@/src/features/inventory/components/AddForm";
 
 export default async function Home() {
   return (
@@ -29,6 +30,8 @@ export default async function Home() {
               <DialogDescription>
                 Add a new stock to the database.
               </DialogDescription>
+              {/* form */}
+              <AddForm />
             </DialogHeader>
           </DialogContent>
         </Dialog>
