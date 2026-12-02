@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Field, FieldGroup, FieldLabel } from '@/src/app/components/custom/Field'
 import { addItem } from '@/src/features/inventory/actions/addItem'
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const AddForm = () => {
   const [item, setItem] = useState({
@@ -47,7 +47,7 @@ const AddForm = () => {
           <FieldLabel htmlFor="itemStatus">Status</FieldLabel>
           <Input id="itemStatus" placeholder="consumed" name='itemStatus' onChange={(e)=>handleItemChange(e)}/>
         </Field>
-        <Button type="submit">Submit</Button>
+        <button className='bg-black text-white p-2 rounded-md'>Submit</button>
       </FieldGroup>
     </form>
   )

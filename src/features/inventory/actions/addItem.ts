@@ -1,3 +1,5 @@
+'use server'
+
 import Item from "@/src/schema/Item"
 
 interface Item {
@@ -15,14 +17,15 @@ export const addItem = async (item: Item) => {
       itemExpiry,
       itemStatus
     } = item;
-    
-    const itemToBeInserted = await Item.create({
-      name: itemName,
-      quantity: itemQuantity,
-      expiry: itemExpiry,
-      status: itemStatus
-    });
-    console.log('item inserted', itemToBeInserted)
+
+    const serializedItem = new Item({
+      name: itemName.toString(),
+      quantity: itemQuantity.toString(),
+      expiry: itemExpiry.toString(),
+      status: itemStatus.toString()
+    })
+
+    await serializedItem.save()
     
   } catch (error) {
     console.log(error)
