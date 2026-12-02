@@ -11,6 +11,7 @@ import {
 import { Button } from "@/src/app/components/ui/button";
 import StockTable from "@/src/app/components/custom/stock-table";
 import AddForm from "@/src/features/inventory/components/AddForm";
+import StockTableServer from "@/src/features/inventory/components/StockTableServer";
 
 export default async function InventoryTable() {
   return (
@@ -34,7 +35,7 @@ export default async function InventoryTable() {
           </DialogContent>
         </Dialog>
       </div>
-      <StockTable />
+      <StockTableServer />
     </div>
   );
 }
