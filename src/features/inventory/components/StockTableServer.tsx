@@ -17,9 +17,18 @@ export default async function StockTableServer() {
   }
 
   const items = await getItems();
-  console.log(items)
+  let serialized = [];
+
+  if(items && items?.length>0){
+    serialized = items.map(item=>({
+      itemName: item.name,
+      itemQuantity: item.quantity,
+      itemExpiry: item.expiry,
+      itemStatus: item.status
+    }))
+  }
 
   return (
-    <StocksTable items={items}/>
+    <StocksTable items={serialized}/>
   )
 }

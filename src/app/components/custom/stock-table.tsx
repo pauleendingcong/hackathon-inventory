@@ -23,38 +23,20 @@ import { Pencil } from "lucide-react";
 import AddForm from "@/src/features/inventory/components/AddForm";
 import DeleteStockButton from "./delete-stock-button";
 import { useEffect } from "react";
-
-interface ItemType{
-  name: string,
-  quantity: string,
-  expiry: string,
-  status: string
+interface Item {
+  itemName: string;
+  itemQuantity: string;
+  itemExpiry: string;
+  itemStatus: string;
 }
 
 export default async function StocksTable({
   items
 }:{
-  items: any[]
+  items: Item[]
 }) {
-  interface Item {
-    itemName: string;
-    itemQuantity: string;
-    itemExpiry: string;
-    itemStatus: string;
-  }
 
-  const itemOne: Item = {
-    itemName: "Biscuit a",
-    itemQuantity: "1",
-    itemExpiry: "10/11/2026",
-    itemStatus: "consumed",
-  };
-
-  const stocks = [itemOne];
-
-  useEffect(()=>{
-    
-  },[items])
+  const stocks = items;
 
   return (
     <Table>
@@ -70,6 +52,7 @@ export default async function StocksTable({
       <TableBody>
         {stocks.map((stock) => (
           <TableRow key={stock.itemName}>
+            <TableCell>{stock.itemName}</TableCell>
             <TableCell>{stock.itemQuantity}</TableCell>
             <TableCell>{stock.itemExpiry}</TableCell>
             <TableCell>{stock.itemStatus}</TableCell>
