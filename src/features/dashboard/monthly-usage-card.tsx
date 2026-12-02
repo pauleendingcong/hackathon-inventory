@@ -1,4 +1,5 @@
-
+// Created by: Hanz Patrick Yu
+// Description: This component is used to display the current month's consumption of pantry goods
 "use client";
 
 import { TrendingUp } from "lucide-react"

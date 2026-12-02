@@ -1,4 +1,5 @@
-// Imports
+// Created by: Hanz Patrick Yu
+// Description: This component is used to display items that has been idle for a long time already
 import {
   Card,
   CardContent,
