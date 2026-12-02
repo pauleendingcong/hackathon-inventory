@@ -1,5 +1,7 @@
 //Jan Alfred Violanta
 //stock table view along with edit & delete button
+'use client'
+
 import {
   Table,
   TableBody,
@@ -20,23 +22,21 @@ import { Button } from "../ui/button";
 import { Pencil } from "lucide-react";
 import AddForm from "@/src/features/inventory/components/AddForm";
 import DeleteStockButton from "./delete-stock-button";
+import { useEffect } from "react";
+interface Item {
+  itemName: string;
+  itemQuantity: string;
+  itemExpiry: string;
+  itemStatus: string;
+}
 
-export default async function StocksTable() {
-  interface Item {
-    itemName: string;
-    itemQuantity: string;
-    itemExpiry: string;
-    itemStatus: string;
-  }
+export default async function StocksTable({
+  items
+}:{
+  items: Item[]
+}) {
 
-  const itemOne: Item = {
-    itemName: "Biscuit a",
-    itemQuantity: "1",
-    itemExpiry: "10/11/2026",
-    itemStatus: "consumed",
-  };
-
-  const stocks = [itemOne];
+  const stocks = items;
 
   return (
     <Table>
