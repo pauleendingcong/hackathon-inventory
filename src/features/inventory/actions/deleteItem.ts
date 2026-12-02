@@ -12,14 +12,13 @@ interface Item {
 
 export const deleteItem = async (item: Item) => {
   try {
-    const { itemName, itemQuantity, itemExpiry, itemStatus } = item;
+    const { itemName } = item;
 
     const serializedItem = new Item({
       name: itemName.toString(),
-      quantity: itemQuantity.toString(),
-      expiry: itemExpiry.toString(),
-      status: itemStatus.toString(),
     });
+
+    
 
     await Item.deleteOne(serializedItem);
   } catch (error) {
