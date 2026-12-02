@@ -36,7 +36,7 @@ export default function UnusedCard(){
                         {/* {expiringMockData.map((expiring) => ( */}
                             <TableRow >
                                 <TableCell className="font-medium"> {oldestItem.name} </TableCell>
-                                <TableCell> Added {oldestItem.dateAdded.toLocaleString("en-PH")} </TableCell>
+                                <TableCell> Added {oldestItem.dateAdded.toLocaleDateString()} </TableCell>
                             </TableRow>
                             {/* ))} */}
                     </TableBody>
