@@ -1,8 +1,8 @@
 // Pauleen Dingcong
 // initialized DB
 
-import dbConnect from "./lib/db"
+// import dbConnect from "./lib/db"
 
-export async function register() {
-    await dbConnect()
-}
+// export async function register() {
+//     await dbConnect()
+// }
