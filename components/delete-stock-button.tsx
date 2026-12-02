@@ -1,4 +1,6 @@
 "use client";
+//Jan Alfred Violanta
+//delete by id stock
 
 import { Loader2, Trash2 } from "lucide-react";
 
@@ -11,15 +13,15 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-// import { deleteUser } from "@/server/users";
+// import { deleteStock } from "@/server/stock";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-interface DeleteUserButtonProps {
-  userId: string;
+interface DeleteStockProp {
+  stockId: string;
 }
 
-export default function DeleteStockButton({ userId }: DeleteUserButtonProps) {
+export default function DeleteStockButton({ stockId }: DeleteStockProp) {
   const [isLoading, setIsLoading] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
@@ -27,13 +29,11 @@ export default function DeleteStockButton({ userId }: DeleteUserButtonProps) {
   const handleDelete = async () => {
     try {
       setIsLoading(true);
-    //   await deleteUser(userId);
-    //   toast.success("User deleted successfully");
+    //   await deleteStock(stockId);
       setIsOpen(false);
       router.refresh();
     } catch (error) {
       console.error(error);
-    //   toast.error("Failed to delete user");
     } finally {
       setIsLoading(false);
     }

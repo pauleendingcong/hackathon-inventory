@@ -1,17 +1,6 @@
 "use client";
-
-import { nullable, z } from "zod";
-
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
-
-const formSchema = z.object({
-  name: z.string(),
-  quantity: z.number(),
-  expiry: z.date(),
-  status: z.string()
-});
 
 import { Button } from "@/components/ui/button";
 import {
@@ -25,57 +14,46 @@ import {
 import { Input } from "@/components/ui/input";
 // import { createUser, updateUser } from "@/server/users";
 import { Loader2 } from "lucide-react";
-// import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 // import { User } from "@/db/schema";
 
-export default function UserForm({ }) {
+export default function StockForm({}) {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    // defaultValues: {
-    //   username: user?.username || "",
-    //   email: user?.email || "",
-    // },
-  });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit() {
     setIsLoading(true);
 
     try {
-    //   const userData = {
-    //     ...values,
-    //     password: "password123",
-    //   };
+      //   const userData = {
+      //     ...values,
+      //     password: "password123",
+      //   };
 
-    // //   if (user) {
-    // //     await updateUser({
-    // //       ...userData,
-    // //       id: user.id,
-    // //     });
-    // //   } else {
-    // //     await createUser(userData);
-    // //   }
+      // //   if (user) {
+      // //     await updateUser({
+      // //       ...userData,
+      // //       id: user.id,
+      // //     });
+      // //   } else {
+      // //     await createUser(userData);
+      // //   }
 
-      form.reset();
-
-      // toast.success(`User ${user ? "updated" : "added"} successfully`);
       router.refresh();
       setIsLoading(false);
     } catch (error) {
       console.error(error);
-    //   toast.error(`Failed to ${user ? "update" : "add"} user`);
     } finally {
       setIsLoading(false);
     }
   }
 
+  // Jan Alfred Violanta
+  // form for adding and editting stocks
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+    <Form>
+      <form onSubmit={onSubmit} className="space-y-4">
         <FormField
-          control={form.control}
           name="name"
           render={({ field }) => (
             <FormItem>
@@ -87,13 +65,49 @@ export default function UserForm({ }) {
             </FormItem>
           )}
         />
+        <FormField
+          name="quantity"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Quantity</FormLabel>
+              <FormControl>
+                <Input placeholder="e.g. (0, 1)" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          name="name"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Expiry Date</FormLabel>
+              <FormControl>
+                <Input placeholder="November 11, 2026" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          name="name"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Status</FormLabel>
+              <FormControl>
+                <Input placeholder="Status" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
         <Button disabled={isLoading} type="submit">
           {isLoading ? (
             <Loader2 className="size-4 animate-spin" />
           ) : (
             // `${stock ? "Update" : "Add"} Stock`
-            "Update"
+            "Add"
           )}
         </Button>
       </form>

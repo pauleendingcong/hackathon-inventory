@@ -1,9 +1,8 @@
-// import { getStocks } from "@/src/features/data/mock-data";
-
+//Jan Alfred Violanta
+//stock table view along with edit & delete button
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -25,23 +24,23 @@ import StockForm from "./forms/stock-form";
 export default async function StocksTable() {
 const stocks = [
     {
-        id: 1,
-        name: "Biscuit",
-        quantity: 1,
+        id: "1",
+        name: "Biscuit a",
+        quantity: "1",
         expiry: "10/11/2026",
         status: "consumed"
     },
     {
-        id: 1,
-        name: "Biscuit",
-        quantity: 1,
+        id: "2",
+        name: "Biscuit aa",
+        quantity: "1",
         expiry: "10/11/2026",
         status: "expired"
     },
     {
-        id: 1,
-        name: "Biscuit",
-        quantity: 1,
+        id: "3",
+        name: "Biscuit aaa",
+        quantity: "1",
         expiry: "10/11/2026",
         status: "disposed"
     },
@@ -49,10 +48,9 @@ const stocks = [
 
   return (
     <Table>
-      <TableCaption>Manage your stocks.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[100px]">Name</TableHead>
+          <TableHead className="w-25">Name</TableHead>
           <TableHead>Quantity</TableHead>
           <TableHead>Expiry</TableHead>
           <TableHead>Status</TableHead>
@@ -82,7 +80,7 @@ const stocks = [
                 </DialogContent>
               </Dialog>
 
-              {/* <DeleteStockButton stockId={stock.id} /> */}
+              <DeleteStockButton stockId={stock.id} />
             </TableCell>
           </TableRow>
         ))}
