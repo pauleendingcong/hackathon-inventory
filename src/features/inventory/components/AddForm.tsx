@@ -9,7 +9,11 @@ import {
 import { addItem } from "@/src/features/inventory/actions/addItem";
 import { useEffect, useState } from "react";
 
-const AddForm = () => {
+const AddForm = ({
+  mode
+}:{
+  mode: string
+}) => {
   const [item, setItem] = useState({
     itemName: "",
     itemQuantity: "",
@@ -23,7 +27,12 @@ const AddForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await addItem(item);
+    if(mode === 'add'){
+      await addItem(item)
+    }else if(mode === 'edit'){
+
+    }
+    
   };
 
   useEffect(() => {
