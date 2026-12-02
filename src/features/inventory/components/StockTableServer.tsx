@@ -1,3 +1,6 @@
+// Pauleen Dingcong
+// Created Stock Table Server
+
 import StocksTable from "@/src/app/components/custom/stock-table";
 import Item from "@/src/schema/Item";
 
