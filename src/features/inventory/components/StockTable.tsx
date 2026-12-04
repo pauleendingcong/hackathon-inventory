@@ -1,6 +1,6 @@
 //Jan Alfred Violanta
 //stock table view along with edit & delete button
-'use client'
+"use client";
 
 import {
   Table,
@@ -22,7 +22,7 @@ import { Button } from "../../../app/components/ui/button";
 import { Pencil } from "lucide-react";
 import AddForm from "@/src/features/inventory/components/AddForm";
 import DeleteStockButton from "./DeleteStockButton";
-import {useState } from "react";
+import { useState } from "react";
 interface Item {
   itemName: string;
   itemQuantity: string;
@@ -30,16 +30,12 @@ interface Item {
   itemStatus: string;
 }
 
-export default function StocksTable({
-  items
-}:{
-  items: Item[]
-}) {
+export default function StocksTable({ items }: { items: Item[] }) {
   const [selectedItem, setSelectedItem] = useState({
-    itemName: '',
-    itemQuantity: '',
-    itemExpiry: '',
-    itemStatus: '',
+    itemName: "",
+    itemQuantity: "",
+    itemExpiry: "",
+    itemStatus: "",
   });
 
   const stocks = items;
@@ -65,7 +61,10 @@ export default function StocksTable({
             <TableCell className="text-right">
               <Dialog>
                 <DialogTrigger>
-                  <Button variant="ghost" onClick={()=>setSelectedItem(stock)}>
+                  <Button
+                    variant="ghost"
+                    onClick={() => setSelectedItem(stock)}
+                  >
                     <Pencil className="size-4" />
                   </Button>
                 </DialogTrigger>
@@ -78,7 +77,7 @@ export default function StocksTable({
                     </DialogDescription>
                   </DialogHeader>
                   {/* To be editted to be editting stock */}
-                  <AddForm mode={'edit'} selectedItem={selectedItem}/>
+                  <AddForm mode={"edit"} selectedItem={selectedItem} />
                 </DialogContent>
               </Dialog>
 
