@@ -18,10 +18,10 @@ import {
   DialogTrigger,
   DialogDescription,
 } from "@/src/app/components/ui/dialog";
-import { Button } from "../ui/button";
+import { Button } from "../../../app/components/ui/button";
 import { Pencil } from "lucide-react";
 import AddForm from "@/src/features/inventory/components/AddForm";
-import DeleteStockButton from "./delete-stock-button";
+import DeleteStockButton from "./DeleteStockButton";
 import {useState } from "react";
 interface Item {
   itemName: string;
@@ -35,7 +35,12 @@ export default function StocksTable({
 }:{
   items: Item[]
 }) {
-  const [selectedItem, setSelectedItem] = useState({});
+  const [selectedItem, setSelectedItem] = useState({
+    itemName: '',
+    itemQuantity: '',
+    itemExpiry: '',
+    itemStatus: '',
+  });
 
   const stocks = items;
 

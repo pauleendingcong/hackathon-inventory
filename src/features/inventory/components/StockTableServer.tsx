@@ -1,7 +1,7 @@
 // Pauleen Dingcong
 // Created Stock Table Server
 
-import StocksTable from "@/src/app/components/custom/stock-table";
+import StocksTable from "@/src/features/inventory/components/StockTable";
 import Item from "@/src/schema/Item";
 
 export default async function StockTableServer() {

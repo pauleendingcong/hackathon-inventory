@@ -9,7 +9,7 @@ import {
   DialogTrigger,
 } from "@/src/app/components/ui/dialog";
 import { Button } from "@/src/app/components/ui/button";
-import StockTable from "@/src/app/components/custom/stock-table";
+import StockTable from "@/src/features/inventory/components/StockTable";
 import AddForm from "@/src/features/inventory/components/AddForm";
 import StockTableServer from "@/src/features/inventory/components/StockTableServer";
 
